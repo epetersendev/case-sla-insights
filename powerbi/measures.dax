@@ -63,17 +63,22 @@ IF (
 )
 
 Age Bucket =
-SWITCH (
-    TRUE (),
-    ISBLANK ( Cases[Age Days] ), BLANK (),
-    Cases[Age Days] <= 2, "0–2 days",
-    Cases[Age Days] <= 7, "3–7 days",
-    Cases[Age Days] <= 14, "8–14 days",
-    "15+ days"
-)
+VAR d = Cases[Age Days]
+RETURN
+    IF (
+        NOT ISBLANK ( d ),
+        SWITCH ( TRUE (), d <= 2, "0-2 days", d <= 7, "3-7 days", d <= 14, "8-14 days", "15+ days" )
+    )
 
+// Built from Age Days, not Age Bucket: a sort-by column can't depend on the column it sorts,
+// or Power BI reports a circular dependency.
 Age Bucket Sort =
-SWITCH ( Cases[Age Bucket], "0–2 days", 1, "3–7 days", 2, "8–14 days", 3, "15+ days", 4 )
+VAR d = Cases[Age Days]
+RETURN
+    IF (
+        NOT ISBLANK ( d ),
+        SWITCH ( TRUE (), d <= 2, 1, d <= 7, 2, d <= 14, 3, 4 )
+    )
 // Set Cases[Age Bucket] "Sort by column" = Cases[Age Bucket Sort].
 
 // ---------------------------------------------------------------- measures
