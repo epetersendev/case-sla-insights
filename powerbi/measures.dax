@@ -56,6 +56,17 @@ IF (
 
 // Age of open cases, relative to the end of the data (a fixed "as of" date keeps the
 // portfolio screenshots stable; swap in NOW() for a live report)
+// SLA outcome per case. Text, not True/False: Power BI turns a blank True/False value into
+// FALSE, which would count open and cancelled cases as missed.
+SLA Result =
+VAR AsOf = DATE ( 2026, 11, 30 ) + TIME ( 23, 59, 0 )
+RETURN
+    SWITCH (
+        Cases[ep_casestatusname],
+        "Resolved", IF ( Cases[ep_resolvedon] <= Cases[ep_resolveby], "Met", "Missed" ),
+        "Active", IF ( Cases[ep_resolveby] < AsOf, "Overdue", "Open" )
+    )
+
 Age Days =
 IF (
     Cases[ep_casestatusname] = "Active",
@@ -114,20 +125,29 @@ Median Resolution Hours = MEDIAN ( Cases[Resolution Hours] )
 
 Avg First Response Hours = AVERAGE ( Cases[First Response Hours] )
 
+// Filter on the source date or status, not on blanks in the True/False columns (see SLA Result)
 First Response SLA % =
 DIVIDE (
-    CALCULATE ( COUNTROWS ( Cases ), Cases[First Response Met] = TRUE () ),
-    CALCULATE ( COUNTROWS ( Cases ), NOT ISBLANK ( Cases[First Response Met] ) )
+    CALCULATE ( COUNTROWS ( Cases ), NOT ISBLANK ( Cases[ep_firstresponseon] ), Cases[First Response Met] = TRUE () ),
+    CALCULATE ( COUNTROWS ( Cases ), NOT ISBLANK ( Cases[ep_firstresponseon] ) )
 )
 
+// Resolved cases only; open cases are tracked separately as Overdue
 Resolution SLA % =
 DIVIDE (
-    CALCULATE ( COUNTROWS ( Cases ), Cases[Resolution Met] = TRUE () ),
-    CALCULATE ( COUNTROWS ( Cases ), NOT ISBLANK ( Cases[Resolution Met] ) )
+    CALCULATE ( COUNTROWS ( Cases ), Cases[SLA Result] = "Met" ),
+    CALCULATE ( COUNTROWS ( Cases ), Cases[SLA Result] IN { "Met", "Missed" } )
 )
 
 Breached Cases =
-CALCULATE ( COUNTROWS ( Cases ), Cases[Resolution Met] = FALSE () )
+CALCULATE ( COUNTROWS ( Cases ), Cases[SLA Result] = "Missed" )
+
+Overdue Open Cases =
+CALCULATE ( COUNTROWS ( Cases ), Cases[SLA Result] = "Overdue" )
+
+// Background color for the SLA column on the Case detail page
+SLA Result Color =
+SWITCH ( SELECTEDVALUE ( Cases[SLA Result] ), "Missed", "#FDE2E1", "Overdue", "#FDE2E1", "Met", "#E6F4EA" )
 
 Avg CSAT = AVERAGE ( Cases[ep_csat] )
 
