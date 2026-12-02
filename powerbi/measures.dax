@@ -11,7 +11,7 @@
 // Modeling > New table. Then mark it as a date table on the Date column.
 Date =
 VAR MinDate = DATE ( 2025, 12, 1 )
-VAR MaxDate = DATE ( 2026, 12, 31 )
+VAR MaxDate = DATE ( 2026, 11, 30 ) // end of the sample data, so charts don't trail into empty weeks
 RETURN
     ADDCOLUMNS (
         CALENDAR ( MinDate, MaxDate ),
