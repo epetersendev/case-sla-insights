@@ -1,0 +1,159 @@
+// Case & SLA Insights: DAX for the Power BI model
+// Table names match the friendly names set in Power Query (see BUILD-GUIDE.md, step 5):
+//   Cases, Accounts, Agents, Date
+// Relationships:
+//   Cases[ep_account]       -> Accounts[accountid]   (many-to-one, active)
+//   Cases[ep_agent]         -> Agents[ep_agentid]    (many-to-one, active)
+//   Cases[Opened Date]      -> Date[Date]            (many-to-one, active)
+//   Cases[Resolved Date]    -> Date[Date]            (many-to-one, INACTIVE; used by USERELATIONSHIP)
+
+// ---------------------------------------------------------------- Date table
+// Modeling > New table. Then mark it as a date table on the Date column.
+Date =
+VAR MinDate = DATE ( 2025, 12, 1 )
+VAR MaxDate = DATE ( 2026, 12, 31 )
+RETURN
+    ADDCOLUMNS (
+        CALENDAR ( MinDate, MaxDate ),
+        "Year", YEAR ( [Date] ),
+        "Month Number", MONTH ( [Date] ),
+        "Month", FORMAT ( [Date], "MMM yyyy" ),
+        "Month Sort", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+        "Week Start", [Date] - WEEKDAY ( [Date], 2 ) + 1,
+        "Weekday", FORMAT ( [Date], "ddd" ),
+        "Is Weekend", WEEKDAY ( [Date], 2 ) > 5
+    )
+// Set Date[Month] "Sort by column" = Date[Month Sort].
+
+// ---------------------------------------------------------------- calculated columns on Cases
+// Cases > New column (one at a time)
+Opened Date = DATEVALUE ( Cases[ep_openedon] )
+Resolved Date = IF ( NOT ISBLANK ( Cases[ep_resolvedon] ), DATEVALUE ( Cases[ep_resolvedon] ) )
+
+Resolution Hours =
+IF (
+    NOT ISBLANK ( Cases[ep_resolvedon] ),
+    DATEDIFF ( Cases[ep_openedon], Cases[ep_resolvedon], MINUTE ) / 60
+)
+
+First Response Hours =
+IF (
+    NOT ISBLANK ( Cases[ep_firstresponseon] ),
+    DATEDIFF ( Cases[ep_openedon], Cases[ep_firstresponseon], MINUTE ) / 60
+)
+
+First Response Met =
+IF (
+    NOT ISBLANK ( Cases[ep_firstresponseon] ),
+    Cases[ep_firstresponseon] <= Cases[ep_firstresponseby]
+)
+
+Resolution Met =
+IF (
+    NOT ISBLANK ( Cases[ep_resolvedon] ),
+    Cases[ep_resolvedon] <= Cases[ep_resolveby]
+)
+
+// Age of open cases, relative to the end of the data (a fixed "as of" date keeps the
+// portfolio screenshots stable; swap in NOW() for a live report)
+Age Days =
+IF (
+    Cases[ep_casestatusname] = "Active",
+    DATEDIFF ( Cases[ep_openedon], DATE ( 2026, 11, 30 ) + TIME ( 23, 59, 0 ), DAY )
+)
+
+Age Bucket =
+SWITCH (
+    TRUE (),
+    ISBLANK ( Cases[Age Days] ), BLANK (),
+    Cases[Age Days] <= 2, "0–2 days",
+    Cases[Age Days] <= 7, "3–7 days",
+    Cases[Age Days] <= 14, "8–14 days",
+    "15+ days"
+)
+
+Age Bucket Sort =
+SWITCH ( Cases[Age Bucket], "0–2 days", 1, "3–7 days", 2, "8–14 days", 3, "15+ days", 4 )
+// Set Cases[Age Bucket] "Sort by column" = Cases[Age Bucket Sort].
+
+// ---------------------------------------------------------------- measures
+// Create a blank "_Measures" table (Enter data, delete the column) and put these in it.
+
+Cases Opened = COUNTROWS ( Cases )
+
+Cases Resolved =
+CALCULATE (
+    COUNTROWS ( Cases ),
+    Cases[ep_casestatusname] = "Resolved",
+    USERELATIONSHIP ( Cases[Resolved Date], 'Date'[Date] )
+)
+
+Open Cases =
+CALCULATE ( COUNTROWS ( Cases ), Cases[ep_casestatusname] = "Active" )
+
+// Backlog at the end of each period: opened on or before the period end and not yet resolved
+Backlog at Period End =
+VAR PeriodEnd = MAX ( 'Date'[Date] )
+RETURN
+    CALCULATE (
+        COUNTROWS ( Cases ),
+        REMOVEFILTERS ( 'Date' ),
+        Cases[Opened Date] <= PeriodEnd,
+        Cases[ep_casestatusname] <> "Cancelled",
+        OR ( ISBLANK ( Cases[Resolved Date] ), Cases[Resolved Date] > PeriodEnd )
+    )
+
+Avg Resolution Hours = AVERAGE ( Cases[Resolution Hours] )
+
+Median Resolution Hours = MEDIAN ( Cases[Resolution Hours] )
+
+Avg First Response Hours = AVERAGE ( Cases[First Response Hours] )
+
+First Response SLA % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( Cases ), Cases[First Response Met] = TRUE () ),
+    CALCULATE ( COUNTROWS ( Cases ), NOT ISBLANK ( Cases[First Response Met] ) )
+)
+
+Resolution SLA % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( Cases ), Cases[Resolution Met] = TRUE () ),
+    CALCULATE ( COUNTROWS ( Cases ), NOT ISBLANK ( Cases[Resolution Met] ) )
+)
+
+Breached Cases =
+CALCULATE ( COUNTROWS ( Cases ), Cases[Resolution Met] = FALSE () )
+
+Avg CSAT = AVERAGE ( Cases[ep_csat] )
+
+CSAT Response Rate =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( Cases ), NOT ISBLANK ( Cases[ep_csat] ) ),
+    CALCULATE ( COUNTROWS ( Cases ), Cases[ep_casestatusname] = "Resolved" )
+)
+
+Resolution SLA % Prior Month =
+CALCULATE ( [Resolution SLA %], DATEADD ( 'Date'[Date], -1, MONTH ) )
+
+Resolution SLA % Change =
+VAR Curr = [Resolution SLA %]
+VAR Prev = [Resolution SLA % Prior Month]
+RETURN IF ( NOT ISBLANK ( Prev ), Curr - Prev )
+
+// Card subtitle, for example "▲ 4.2 pts vs prior month"
+Resolution SLA Trend Label =
+VAR Chg = [Resolution SLA % Change]
+RETURN
+    IF (
+        ISBLANK ( Chg ),
+        "No prior month",
+        IF ( Chg >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Chg ) * 100, "0.0" ) & " pts vs prior month"
+    )
+
+// Conditional formatting helper: 1 = on target (>= 85%), 2 = watch (70–85%), 3 = at risk
+SLA Status =
+VAR v = [Resolution SLA %]
+RETURN SWITCH ( TRUE (), ISBLANK ( v ), BLANK (), v >= 0.85, 1, v >= 0.70, 2, 3 )
+
+Cases per Agent =
+DIVIDE ( [Cases Opened], DISTINCTCOUNT ( Cases[ep_agent] ) )
