@@ -145,14 +145,17 @@ VAR Curr = [Resolution SLA %]
 VAR Prev = [Resolution SLA % Prior Month]
 RETURN IF ( NOT ISBLANK ( Prev ), Curr - Prev )
 
-// Card subtitle, for example "▲ 4.2 pts vs prior month"
+// Card subtitle, for example "▲ 4.2 pts vs prior month". Only meaningful when one month is
+// selected; across a whole year the shifted comparison is close to zero and misleading.
 Resolution SLA Trend Label =
 VAR Chg = [Resolution SLA % Change]
 RETURN
     IF (
-        ISBLANK ( Chg ),
-        "No prior month",
-        IF ( Chg >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Chg ) * 100, "0.0" ) & " pts vs prior month"
+        NOT HASONEVALUE ( 'Date'[Month] ), "Select a month to compare",
+        IF (
+            ISBLANK ( Chg ), "No prior month",
+            IF ( Chg >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Chg ) * 100, "0.0" ) & " pts vs prior month"
+        )
     )
 
 // Conditional formatting helper: 1 = on target (>= 85%), 2 = watch (70–85%), 3 = at risk
