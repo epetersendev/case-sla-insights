@@ -1,0 +1,102 @@
+# Build the solution from source and deploy it to Test as a managed solution.
+#
+#   Pull request -> build only (proves the source packs, runs Solution Checker)
+#   Merge to main -> build, then deploy to Test after the "test" environment's approval
+#
+# The version is stamped as 1.0.<run number>.0, so every deployment is a higher version and
+# Test always takes it as an upgrade.
+#
+# Needs (Settings > Secrets and variables > Actions):
+#   secrets  PP_APP_ID, PP_CLIENT_SECRET, PP_TENANT_ID
+#   vars     DEV_ENV_URL (Solution Checker runs through Dev), TEST_ENV_URL
+# And a GitHub environment named "test" (Settings > Environments) with you as required reviewer.
+
+name: Build and deploy
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["solution/src/**", ".github/workflows/build-deploy.yml"]
+  push:
+    branches: [main]
+    paths: ["solution/src/**", ".github/workflows/build-deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOLUTION_NAME: CaseSLAInsights
+  SOLUTION_FOLDER: solution/src
+  OUT: out
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Power Platform tools
+        uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Stamp the version
+        id: version
+        run: |
+          version="1.0.${GITHUB_RUN_NUMBER}.0"
+          sed -i "s|<Version>[^<]*</Version>|<Version>${version}</Version>|" "$SOLUTION_FOLDER/Other/Solution.xml"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Building $SOLUTION_NAME $version"
+
+      - name: Pack managed
+        uses: microsoft/powerplatform-actions/pack-solution@v1
+        with:
+          solution-file: ${{ env.OUT }}/${{ env.SOLUTION_NAME }}_managed.zip
+          solution-folder: ${{ env.SOLUTION_FOLDER }}
+          solution-type: Managed
+
+      - name: Pack unmanaged
+        uses: microsoft/powerplatform-actions/pack-solution@v1
+        with:
+          solution-file: ${{ env.OUT }}/${{ env.SOLUTION_NAME }}.zip
+          solution-folder: ${{ env.SOLUTION_FOLDER }}
+          solution-type: Unmanaged
+
+      - name: Solution Checker
+        uses: microsoft/powerplatform-actions/check-solution@v1
+        with:
+          environment-url: ${{ vars.DEV_ENV_URL }}
+          app-id: ${{ secrets.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          path: ${{ env.OUT }}/${{ env.SOLUTION_NAME }}.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: solution-${{ steps.version.outputs.version }}
+          path: ${{ env.OUT }}/*.zip
+
+  deploy-test:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: solution-${{ needs.build.outputs.version }}
+          path: ${{ env.OUT }}
+
+      - name: Install Power Platform tools
+        uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Import managed solution into Test
+        uses: microsoft/powerplatform-actions/import-solution@v1
+        with:
+          environment-url: ${{ vars.TEST_ENV_URL }}
+          app-id: ${{ secrets.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-file: ${{ env.OUT }}/${{ env.SOLUTION_NAME }}_managed.zip
+          run-asynchronously: true

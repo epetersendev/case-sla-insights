@@ -1,0 +1,99 @@
+# Export the Case SLA Insights solution from Dev and open a pull request with the changes.
+#
+# Run it by hand (Actions > Export from Dev > Run workflow) after you finish a change in the
+# Dev environment. It exports the solution twice (unmanaged and managed), unpacks both into
+# solution/src so every component is a readable XML file, and opens a PR you can review.
+#
+# Needs (Settings > Secrets and variables > Actions):
+#   secrets  PP_APP_ID, PP_CLIENT_SECRET, PP_TENANT_ID   (service principal, see docs/ALM.md)
+#   vars     DEV_ENV_URL
+# And Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+
+name: Export from Dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      summary:
+        description: "What changed (used as the commit message and PR title)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  SOLUTION_NAME: CaseSLAInsights
+  SOLUTION_FOLDER: solution/src
+  OUT: out
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Power Platform tools
+        uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Publish all customizations in Dev
+        uses: microsoft/powerplatform-actions/publish-solution@v1
+        with:
+          environment-url: ${{ vars.DEV_ENV_URL }}
+          app-id: ${{ secrets.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+
+      - name: Export unmanaged
+        uses: microsoft/powerplatform-actions/export-solution@v1
+        with:
+          environment-url: ${{ vars.DEV_ENV_URL }}
+          app-id: ${{ secrets.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-name: ${{ env.SOLUTION_NAME }}
+          solution-output-file: ${{ env.OUT }}/${{ env.SOLUTION_NAME }}.zip
+          managed: false
+
+      - name: Export managed
+        uses: microsoft/powerplatform-actions/export-solution@v1
+        with:
+          environment-url: ${{ vars.DEV_ENV_URL }}
+          app-id: ${{ secrets.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-name: ${{ env.SOLUTION_NAME }}
+          solution-output-file: ${{ env.OUT }}/${{ env.SOLUTION_NAME }}_managed.zip
+          managed: true
+
+      # Clear the folder first so components deleted in Dev are deleted from source too.
+      - name: Clear old source
+        run: rm -rf "$SOLUTION_FOLDER"
+
+      - name: Unpack (unmanaged + managed)
+        uses: microsoft/powerplatform-actions/unpack-solution@v1
+        with:
+          solution-file: ${{ env.OUT }}/${{ env.SOLUTION_NAME }}.zip
+          solution-folder: ${{ env.SOLUTION_FOLDER }}
+          solution-type: Both
+          overwrite-files: true
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ inputs.summary }}
+        run: |
+          if [ -z "$(git status --porcelain -- "$SOLUTION_FOLDER")" ]; then
+            echo "No changes in Dev since the last export."
+            exit 0
+          fi
+          branch="export/${GITHUB_RUN_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A -- "$SOLUTION_FOLDER"
+          git commit -m "$SUMMARY"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "$SUMMARY" \
+            --body "Exported from Dev by run ${GITHUB_RUN_NUMBER}. Review the XML diff, then merge to deploy to Test."

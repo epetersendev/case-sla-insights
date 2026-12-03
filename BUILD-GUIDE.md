@@ -171,7 +171,8 @@ set as the report tooltip for the category and agent visuals.
    say so on the page).
 3. Take screenshots of each page at 1600 px wide: Overview, Backlog & workload, a drill-through
    example, and RLS "View as" showing one region. Save them to `docs/screenshots/`.
-4. Export the solution (unmanaged) to `solution/` so the Dataverse side is in source control.
+4. Put the Dataverse side in source control: set up the workflows in [docs/ALM.md](docs/ALM.md)
+   and run **Export from Dev**, which unpacks the solution into `solution/src`.
 5. Commit to source control. The data is fictional, so the CSVs and report files are fine to
    publish. Keep `.pbi/localSettings.json` and `.pbi/cache.abf` out of Git (see `.gitignore`).
 

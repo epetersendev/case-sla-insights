@@ -11,8 +11,9 @@ same 1,500 cases).
 |---|---|
 | `data/` | Data generator and the CSVs it writes |
 | `powerbi/` | The Power BI project (`.pbip`: report and semantic model) and `measures.dax` with every table, column, and measure |
-| `solution/` | Exported Dataverse solution (tables and columns) |
-| `docs/screenshots/` | Report screenshots |
+| `solution/src/` | Dataverse solution (tables, columns, forms, views, app), unpacked so each component is reviewable XML |
+| `.github/workflows/` | ALM: export from Dev into a pull request, then build and deploy to Test as a managed solution |
+| `docs/` | [ALM.md](docs/ALM.md) (the Dev → GitHub → Test setup) and report screenshots |
 
 ![Overview page](docs/screenshots/overview.png)
 

@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{2364dbb9-9a15-46c4-8f7a-eaff3ee568b7}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ep_name" select="1" icon="1" preview="1">
+        <row name="result" id="ep_caseid">
+          <cell name="ep_name" width="300" />
+          <cell name="createdon" width="125" />
+          <cell name="ep_account" width="100" />
+          <cell name="ep_agent" width="100" />
+          <cell name="ep_title" width="100" />
+          <cell name="ep_category" width="100" />
+          <cell name="ep_casestatus" width="105" />
+          <cell name="ep_priority" width="100" />
+          <cell name="ep_origin" width="100" />
+          <cell name="ep_queue" width="100" />
+          <cell name="ep_openedon" width="105" />
+          <cell name="ep_firstresponseby" width="143" />
+          <cell name="ep_firstresponseon" width="144" />
+          <cell name="ep_resolveby" width="105" />
+          <cell name="ep_resolvedon" width="113" />
+          <cell name="ep_csat" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ep_case">
+          <attribute name="ep_caseid" />
+          <attribute name="ep_name" />
+          <attribute name="createdon" />
+          <order attribute="ep_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="ep_account" />
+          <attribute name="ep_agent" />
+          <attribute name="ep_title" />
+          <attribute name="ep_category" />
+          <attribute name="ep_casestatus" />
+          <attribute name="ep_priority" />
+          <attribute name="ep_origin" />
+          <attribute name="ep_queue" />
+          <attribute name="ep_openedon" />
+          <attribute name="ep_firstresponseby" />
+          <attribute name="ep_firstresponseon" />
+          <attribute name="ep_resolveby" />
+          <attribute name="ep_resolvedon" />
+          <attribute name="ep_csat" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Cases" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
