@@ -1,0 +1,693 @@
+table Cases
+	lineageTag: 9b6ab407-8651-4165-b544-385447a018f9
+
+	column Case
+		dataType: string
+		lineageTag: 6584ade0-7b6c-4049-8509-470dbc7aae57
+		summarizeBy: none
+		sourceColumn: ep_caseid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: b5ae3092-edca-4c70-946e-e9f64b48445f
+		summarizeBy: none
+		sourceColumn: createdon
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdby
+		dataType: string
+		isHidden
+		lineageTag: c69837bd-3700-444f-9f69-8d94395a2fad
+		summarizeBy: none
+		sourceColumn: createdby
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 1456c90c-c100-46c0-bafc-bda3f04040d9
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedby
+		dataType: string
+		isHidden
+		lineageTag: f917fba0-7c24-4f4e-9b34-92bc7d25e60a
+		summarizeBy: none
+		sourceColumn: modifiedby
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdonbehalfby
+		dataType: string
+		isHidden
+		lineageTag: f64f8662-c031-47fd-816d-3ddc0f2130d4
+		summarizeBy: none
+		sourceColumn: createdonbehalfby
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedonbehalfby
+		dataType: string
+		isHidden
+		lineageTag: 09d3d816-1ce3-4aca-b06f-5ab37bdc70e2
+		summarizeBy: none
+		sourceColumn: modifiedonbehalfby
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By'
+		dataType: string
+		isHidden
+		lineageTag: 24d398e9-9bd5-42e7-90f6-c157a2c5cbf1
+		summarizeBy: none
+		sourceColumn: createdbyname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdbyyominame
+		dataType: string
+		isHidden
+		lineageTag: 49b2980b-4d23-412f-8550-20acd81fea98
+		summarizeBy: none
+		sourceColumn: createdbyyominame
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By (Delegate)'
+		dataType: string
+		isHidden
+		lineageTag: c5aa3f0f-c465-48aa-afc4-1e4dc41812ef
+		summarizeBy: none
+		sourceColumn: createdonbehalfbyname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdonbehalfbyyominame
+		dataType: string
+		isHidden
+		lineageTag: 50d8bf10-4cf5-45f0-8b2c-1264bd3504fe
+		summarizeBy: none
+		sourceColumn: createdonbehalfbyyominame
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By'
+		dataType: string
+		isHidden
+		lineageTag: ca78e1e8-646d-430a-9bf4-3dae980c4db5
+		summarizeBy: none
+		sourceColumn: modifiedbyname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedbyyominame
+		dataType: string
+		isHidden
+		lineageTag: a97644c6-98c5-432f-bd2e-c998f9d31207
+		summarizeBy: none
+		sourceColumn: modifiedbyyominame
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By (Delegate)'
+		dataType: string
+		isHidden
+		lineageTag: 617b5422-2e71-47eb-8336-875e40bf2b67
+		summarizeBy: none
+		sourceColumn: modifiedonbehalfbyname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedonbehalfbyyominame
+		dataType: string
+		isHidden
+		lineageTag: fdf3b127-4dd3-43f9-a5a1-657b6d097543
+		summarizeBy: none
+		sourceColumn: modifiedonbehalfbyyominame
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownerid
+		dataType: string
+		isHidden
+		lineageTag: 3ced9739-cb75-412c-a16f-bf0b2b95888e
+		summarizeBy: none
+		sourceColumn: ownerid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		isHidden
+		lineageTag: 8101208b-5b36-4b95-b6a5-bace1eac4a36
+		summarizeBy: none
+		sourceColumn: owneridname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owneridyominame
+		dataType: string
+		isHidden
+		lineageTag: d4e3e0a9-de7e-44d7-8173-21a9718dee34
+		summarizeBy: none
+		sourceColumn: owneridyominame
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunit
+		dataType: string
+		isHidden
+		lineageTag: 5335dc76-27b3-4cfc-bc6c-9befcf13cdd8
+		summarizeBy: none
+		sourceColumn: owningbusinessunit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguser
+		dataType: string
+		isHidden
+		lineageTag: 7ecb44ec-2bbe-4359-be97-7b3961fa4c4d
+		summarizeBy: none
+		sourceColumn: owninguser
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteam
+		dataType: string
+		isHidden
+		lineageTag: 29987648-ce48-4912-8f95-9185c64ec364
+		summarizeBy: none
+		sourceColumn: owningteam
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		isHidden
+		lineageTag: fd038a58-0f3f-4df4-b115-44717251f73a
+		summarizeBy: none
+		sourceColumn: owningbusinessunitname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e3b9cdb8-a6cb-4add-999a-9e07237fd574
+		summarizeBy: sum
+		sourceColumn: statecode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column statecodename
+		dataType: string
+		isHidden
+		lineageTag: c5c68e42-6cce-4aa5-bdde-30ac5d888890
+		summarizeBy: none
+		sourceColumn: statecodename
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Reason'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8880fa61-82f3-4deb-bff6-92e70ea7cbc2
+		summarizeBy: sum
+		sourceColumn: statuscode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column statuscodename
+		dataType: string
+		isHidden
+		lineageTag: 15554d72-81b6-430a-88ef-183270ba92bb
+		summarizeBy: none
+		sourceColumn: statuscodename
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Import Sequence Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c2465524-b312-4596-93df-b6853b842d1a
+		summarizeBy: sum
+		sourceColumn: importsequencenumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Record Created On'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 42751e12-33fa-4d06-9876-2534d41053ea
+		summarizeBy: none
+		sourceColumn: overriddencreatedon
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Zone Rule Version Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 446a53bd-d037-4fce-a7a1-c95a288fe07c
+		summarizeBy: sum
+		sourceColumn: timezoneruleversionnumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UTC Conversion Time Zone Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2905b4b5-8db7-41c6-9cf7-e6bb10721c8d
+		summarizeBy: count
+		sourceColumn: utcconversiontimezonecode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Case Number'
+		dataType: string
+		lineageTag: dd34d430-cb83-4f1d-b577-a6a64ca8fcd0
+		summarizeBy: none
+		sourceColumn: ep_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: f573b1c7-422a-4bce-9df0-2e2082a18ab8
+		summarizeBy: none
+		sourceColumn: ep_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column ep_account
+		dataType: string
+		isHidden
+		lineageTag: 4ac548bd-6bd4-4174-815e-12a12c73bd71
+		summarizeBy: none
+		sourceColumn: ep_account
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account
+		dataType: string
+		lineageTag: a192b171-d5e3-45b7-a616-1657817c8363
+		summarizeBy: none
+		sourceColumn: ep_accountname
+
+		annotation SummarizationSetBy = Automatic
+
+	column ep_accountyominame
+		dataType: string
+		isHidden
+		lineageTag: 0c892626-d53d-4453-815a-4f14b27b08e7
+		summarizeBy: none
+		sourceColumn: ep_accountyominame
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ep_agent
+		dataType: string
+		isHidden
+		lineageTag: 134cf9b3-6d4e-4d32-8991-1cd3f0816df6
+		summarizeBy: none
+		sourceColumn: ep_agent
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agent
+		dataType: string
+		lineageTag: 19761a2a-3bef-4b74-bbe9-806b517a1541
+		summarizeBy: none
+		sourceColumn: ep_agentname
+
+		annotation SummarizationSetBy = Automatic
+
+	column ep_category
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d67e3ce1-12d8-4420-9eff-94c7f185c484
+		summarizeBy: sum
+		sourceColumn: ep_category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 2e0884b7-7c93-460a-ae9b-d063157b2899
+		summarizeBy: none
+		sourceColumn: ep_categoryname
+
+		annotation SummarizationSetBy = Automatic
+
+	column ep_priority
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 202b2887-7b08-4d33-8d2d-9fbcc54fad71
+		summarizeBy: sum
+		sourceColumn: ep_priority
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: 34d9f13f-a279-481d-b0ab-fd60736db91c
+		summarizeBy: none
+		sourceColumn: ep_priorityname
+		sortByColumn: ep_priority
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ep_origin
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: baa21da9-b954-4358-8e9c-0deccafd5960
+		summarizeBy: sum
+		sourceColumn: ep_origin
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origin
+		dataType: string
+		lineageTag: 6cc6c0f9-6d0d-4904-9a9b-447c225dacd4
+		summarizeBy: none
+		sourceColumn: ep_originname
+
+		annotation SummarizationSetBy = Automatic
+
+	column ep_queue
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1f83b4e5-3eaf-4bdc-be83-67c772543ebb
+		summarizeBy: sum
+		sourceColumn: ep_queue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Queue
+		dataType: string
+		lineageTag: caac2e02-1a26-4cb3-b530-27060661f233
+		summarizeBy: none
+		sourceColumn: ep_queuename
+
+		annotation SummarizationSetBy = Automatic
+
+	column ep_casestatus
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5a16b135-3521-4335-b2f2-086418e7d1cc
+		summarizeBy: sum
+		sourceColumn: ep_casestatus
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Case Status'
+		dataType: string
+		lineageTag: 6770f10f-827d-4491-a179-52d0d5bbc55a
+		summarizeBy: none
+		sourceColumn: ep_casestatusname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Opened On'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: db409d17-1c6e-4599-a536-e59223d1592e
+		summarizeBy: none
+		sourceColumn: ep_openedon
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Response By'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7fe48595-0e65-44a9-b40b-840020b416b2
+		summarizeBy: none
+		sourceColumn: ep_firstresponseby
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Response On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 05169be9-c025-4f0f-8c4e-069ea8b98ecd
+		summarizeBy: none
+		sourceColumn: ep_firstresponseon
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolve By'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 006cbe3d-3b90-4843-abef-48ebe4d805bc
+		summarizeBy: none
+		sourceColumn: ep_resolveby
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolved On'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6f67d135-dd80-4824-b477-060e47ebe195
+		summarizeBy: none
+		sourceColumn: ep_resolvedon
+
+		annotation SummarizationSetBy = Automatic
+
+	column CSAT
+		dataType: int64
+		formatString: 0
+		lineageTag: f455f92c-45c8-4b88-a50b-ad2c568f46b7
+		summarizeBy: sum
+		sourceColumn: ep_csat
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Opened Date' = DATEVALUE ( 'Cases'[Opened On] )
+		formatString: General Date
+		lineageTag: 941c03e7-e57e-4a59-988e-e5c69ddcd34d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolved Date' = IF ( NOT ISBLANK ( 'Cases'[Resolved On] ), DATEVALUE ( 'Cases'[Resolved On] ) )
+		formatString: General Date
+		lineageTag: e36044e1-a70f-42bb-bc5f-75a7997746c7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolution Hours' =
+			
+			IF (
+			    NOT ISBLANK ( 'Cases'[Resolved On] ),
+			    DATEDIFF ( 'Cases'[Opened On], 'Cases'[Resolved On], MINUTE ) / 60
+			)
+		lineageTag: be363d67-6e25-435d-bf65-4e71c624886d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'First Response Hours' =
+			
+			IF (
+			    NOT ISBLANK ( 'Cases'[First Response On] ),
+			    DATEDIFF ( 'Cases'[Opened On], 'Cases'[First Response On], MINUTE ) / 60
+			)
+		lineageTag: 3e08a175-4713-4be2-8098-dc40cd952b29
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'First Response Met' =
+			
+			IF (
+			    NOT ISBLANK ( 'Cases'[First Response On] ),
+			    'Cases'[First Response On] <= 'Cases'[First Response By]
+			)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 631eb591-a33a-4ab1-aa09-7d8421c57075
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolution Met' = ```
+			
+			IF (
+			    NOT ISBLANK ( 'Cases'[Resolved On] ),
+			    'Cases'[Resolved On] <= 'Cases'[Resolve By]
+			)
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2c59b9b7-529e-4d81-ae04-ec2dcd7ca1e1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Days' =
+			
+			IF (
+			    'Cases'[Case Status] = "Active",
+			    DATEDIFF ( 'Cases'[Opened On], DATE ( 2026, 11, 30 ) + TIME ( 23, 59, 0 ), DAY )
+			)
+		formatString: 0
+		lineageTag: 788899a0-361f-477a-a35d-69e106293777
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Bucket' =
+			
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( 'Cases'[Age Days] ), BLANK (),
+			    'Cases'[Age Days] <= 2, "0–2 days",
+			    'Cases'[Age Days] <= 7, "3–7 days",
+			    'Cases'[Age Days] <= 14, "8–14 days",
+			    "15+ days"
+			)
+		lineageTag: 0ee8d673-fbcc-4786-b0b0-6600975df15e
+		summarizeBy: none
+		sortByColumn: 'Age Bucket Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Bucket Sort' =
+			Var d = 'Cases'[Age Days] RETURN IF( NOT ISBLANK(d),
+			SWITCH ( TRUE(), d <= 2, 1, d <= 7, 2, d <= 14, 3, 4 ))
+		isHidden
+		formatString: 0
+		lineageTag: 13b3a350-2f7f-4f86-ad57-1b2afdd41b65
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SLA Result' =
+			
+			VAR AsOf = DATE ( 2026, 11, 30 ) + TIME ( 23, 59, 0 )
+			RETURN
+			    SWITCH (
+			        'Cases'[Case Status],
+			        "Resolved", IF ( 'Cases'[Resolved On] <= 'Cases'[Resolve By], "Met", "Missed" ),
+			        "Active", IF ( 'Cases'[Resolve By] < AsOf, "Overdue", "Open" )
+			    )
+		lineageTag: 20f18977-1c7a-49f1-b577-f10752635956
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cases = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database("org47422609.crm.dynamics.com"),
+				    dbo_ep_case = Source{[Schema="dbo",Item="ep_case"]}[Data]
+				in
+				    dbo_ep_case
+
+	annotation PBI_ResultType = Table
+

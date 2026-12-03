@@ -1,0 +1,21 @@
+relationship 5a20adf7-9e97-4ac0-8855-7e0b87c2fc85
+	fromColumn: Cases.ep_account
+	toColumn: Accounts.Account
+
+	annotation PBI_IsFromSource = FS
+
+relationship a8ac2ba3-c8a4-46f2-be78-71cfb2c2d072
+	fromColumn: Cases.ep_agent
+	toColumn: Agents.Agent
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2445a245-537b-46c6-7e08-0f7007e2c279
+	isActive: false
+	fromColumn: Cases.'Resolved Date'
+	toColumn: Date.Date
+
+relationship 5065c250-00cf-5cae-a5e3-e63652fbae58
+	fromColumn: Cases.'Opened Date'
+	toColumn: Date.Date
+

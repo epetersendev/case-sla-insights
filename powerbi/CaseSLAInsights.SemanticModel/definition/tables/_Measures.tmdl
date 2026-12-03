@@ -1,0 +1,167 @@
+table _Measures
+	lineageTag: eaadb394-4ab7-4650-98e2-cc7a012164bb
+
+	measure 'Cases Opened' = COUNTROWS ( 'Cases' )
+		formatString: 0
+		lineageTag: 6cdebde3-a813-4ff0-9657-7f7025799b64
+
+	measure 'Cases Resolved' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Cases' ),
+			    'Cases'[Case Status] = "Resolved",
+			    USERELATIONSHIP ( 'Cases'[Resolved Date], 'Date'[Date] )
+			)
+		formatString: 0
+		lineageTag: 4cf65879-36aa-4f09-9579-08b0850421cb
+
+	measure 'Open Cases' = ```
+			
+			CALCULATE ( COUNTROWS ( 'Cases' ), 'Cases'[Case Status] = "Active" )
+			
+			```
+		formatString: 0
+		lineageTag: ef364b21-f939-46cf-86d7-13eb6b3ea446
+
+	measure 'Backlog at Period End' =
+			
+			VAR PeriodEnd = MAX ( 'Date'[Date] )
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( 'Cases' ),
+			        REMOVEFILTERS ( 'Date' ),
+			        'Cases'[Opened Date] <= PeriodEnd,
+			        'Cases'[Case Status] <> "Cancelled",
+			        OR ( ISBLANK ( 'Cases'[Resolved Date] ), 'Cases'[Resolved Date] > PeriodEnd )
+			    )
+		formatString: 0
+		lineageTag: 2e4e7505-51c8-4dfa-9c29-eeb48fb44c1a
+
+	measure 'Avg Resolution Hours' = AVERAGE ( 'Cases'[Resolution Hours] )
+		formatString: 0.0
+		lineageTag: 2649bd61-f001-48a3-86e7-438dee8a7834
+
+	measure 'Median Resolution Hours' = MEDIAN ( 'Cases'[Resolution Hours] )
+		lineageTag: e495ebee-4685-4bac-afca-178c3598661d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg First Response Hours' = AVERAGE ( 'Cases'[First Response Hours] )
+		lineageTag: f358dd38-af18-40d5-9aac-da0593861b2b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'First Response SLA %' = ```
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( 'Cases' ), NOT ISBLANK ( 'Cases'[First Response On] ), 'Cases'[First Response Met] = TRUE () ),
+			    CALCULATE ( COUNTROWS ( 'Cases' ), NOT ISBLANK ( 'Cases'[First Response On] ) )
+			)
+			
+			
+			```
+		lineageTag: 375142d7-0041-4fef-ad12-307406254ea5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resolution SLA %' =
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( 'Cases' ), 'Cases'[SLA Result] = "Met" ),
+			    CALCULATE ( COUNTROWS ( 'Cases' ), 'Cases'[SLA Result] IN { "Met", "Missed" } )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 25dcb73e-1653-476d-847f-649baa16c69e
+
+	measure 'Breached Cases' = ```
+			
+			CALCULATE ( COUNTROWS ( 'Cases' ), 'Cases'[SLA Result] = "Missed" )
+			
+			```
+		formatString: 0
+		lineageTag: 71b6b22e-95ea-4a2a-83a6-5ccbad96f8d1
+
+	measure 'Avg CSAT' = AVERAGE ( 'Cases'[CSAT] )
+		formatString: 0.0
+		lineageTag: bf3dc1d8-42c0-4e6a-9ea4-791131a657ba
+
+	measure 'CSAT Response Rate' =
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( 'Cases' ), NOT ISBLANK ( 'Cases'[CSAT] ) ),
+			    CALCULATE ( COUNTROWS ( 'Cases' ), 'Cases'[Case Status] = "Resolved" )
+			)
+		lineageTag: c7a56687-e986-433f-9e4b-74405d1136e6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resolution SLA % Prior Month' =
+			
+			CALCULATE ( [Resolution SLA %], DATEADD ( 'Date'[Date], -1, MONTH ) )
+		lineageTag: 739ea71f-7767-49d4-b897-f8e87d19fd14
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resolution SLA % Change' =
+			
+			VAR Curr = [Resolution SLA %]
+			VAR Prev = [Resolution SLA % Prior Month]
+			RETURN IF ( NOT ISBLANK ( Prev ), Curr - Prev )
+		lineageTag: 0f099815-24e9-4aef-a379-35368533564d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resolution SLA Trend Label' =
+			
+			VAR Chg = [Resolution SLA % Change]
+			RETURN
+			    IF (
+			        NOT HASONEVALUE ( 'Date'[Month] ), "Select a month to compare",
+			        IF (
+			            ISBLANK ( Chg ), "No prior month",
+			            IF ( Chg >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Chg ) * 100, "0.0" ) & " pts vs prior month"
+			        )
+			    )
+		lineageTag: 62f0cd4e-0fd9-40f2-82ba-baa233a33998
+
+	measure 'SLA Status' = ```
+			
+			VAR v = [Resolution SLA %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( v ), BLANK (), v >= 0.85, 1, v >= 0.70, 2, 3 )
+			
+			```
+		formatString: 0
+		lineageTag: bea82208-bec9-44dc-997c-2ef22da32e58
+
+	measure 'Cases per Agent' =
+			
+			DIVIDE ( [Cases Opened], DISTINCTCOUNT ( 'Cases'[ep_agent] ) )
+		lineageTag: 58e937da-c2ca-46d4-ad22-5b7e53610705
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SLA Result Color' = ```
+			
+			SWITCH ( SELECTEDVALUE ( 'Cases'[SLA Result] ), "Missed", "#FDE2E1", "Overdue", "#FDE2E1", "Met", "#E6F4EA" )
+			
+			```
+		lineageTag: b3b2ad2e-bea8-48c0-83f6-b34b661f1727
+
+	measure 'Overdue Open Cases' =
+			
+			CALCULATE ( COUNTROWS ( 'Cases' ), 'Cases'[SLA Result] = "Overdue" )
+		formatString: 0
+		lineageTag: 7151b3ae-a7f8-4527-9b5c-be42b4db4b51
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

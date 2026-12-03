@@ -1,0 +1,98 @@
+table Date
+	lineageTag: da1e24d1-667a-4715-b4ee-684cbad730ff
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: f9ec643d-16bf-4ac3-9d48-47e2094f5f74
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: a0575d53-8504-4987-bdb1-59a2a9db5593
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		isHidden
+		formatString: 0
+		lineageTag: 5ccd4984-b63d-48dd-8ba1-7c902b76bf87
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 5b270d12-3969-495d-8cc3-136d6206cf19
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Sort'
+		isHidden
+		formatString: 0
+		lineageTag: e1e3e150-8110-44e0-8be5-0c8bd14a761f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Start'
+		formatString: General Date
+		lineageTag: 7c0e145d-7fb4-4b20-8f2f-320b236d3ab7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week Start]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: aee4aeb4-0f8f-400d-82f1-090d276c56c0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekend'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c4e62e11-ef3a-4574-ad60-0b5caa944fc0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Is Weekend]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source =
+				
+				VAR MinDate = DATE ( 2025, 12, 1 )
+				VAR MaxDate = DATE ( 2026, 11, 30 )
+				RETURN
+				    ADDCOLUMNS (
+				        CALENDAR ( MinDate, MaxDate ),
+				        "Year", YEAR ( [Date] ),
+				        "Month Number", MONTH ( [Date] ),
+				        "Month", FORMAT ( [Date], "MMM yyyy" ),
+				        "Month Sort", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				        "Week Start", [Date] - WEEKDAY ( [Date], 2 ) + 1,
+				        "Weekday", FORMAT ( [Date], "ddd" ),
+				        "Is Weekend", WEEKDAY ( [Date], 2 ) > 5
+				    )
+
+	annotation PBI_Id = 76d4cc1cdb534d10adfe0baa4493b64a
+

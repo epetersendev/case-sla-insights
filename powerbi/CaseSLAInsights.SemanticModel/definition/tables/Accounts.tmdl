@@ -1,0 +1,97 @@
+table Accounts
+	lineageTag: 27e42710-28be-44da-a0fd-bf071ec81071
+
+	column Account
+		dataType: string
+		isHidden
+		lineageTag: 8cfe6984-4190-4245-8ee0-574e55825b2b
+		summarizeBy: none
+		sourceColumn: accountid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account Name'
+		dataType: string
+		lineageTag: 6b9fa819-f2d0-48ee-9c94-fd5577988228
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ep_sector
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6bded665-4d63-4804-ada7-f216adebd3d2
+		summarizeBy: sum
+		sourceColumn: ep_sector
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sector
+		dataType: string
+		lineageTag: 366a0ea8-4b1e-4c22-9efc-62cc625cf78d
+		summarizeBy: none
+		sourceColumn: ep_sectorname
+
+		annotation SummarizationSetBy = Automatic
+
+	column ep_region
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8ab7c5a0-b3ee-4994-9ece-2cae87c72964
+		summarizeBy: sum
+		sourceColumn: ep_region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 7cea33d3-3032-49be-9006-5a9f6bdf20b0
+		summarizeBy: none
+		sourceColumn: ep_regionname
+
+		annotation SummarizationSetBy = Automatic
+
+	column ep_servicetier
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2b98ab6f-cc53-4660-bb7e-b87e68fdb462
+		summarizeBy: sum
+		sourceColumn: ep_servicetier
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Tier'
+		dataType: string
+		lineageTag: 7e950f53-aeb1-4ca5-a6f7-fe9c644eca7b
+		summarizeBy: none
+		sourceColumn: ep_servicetiername
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Accounts = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database("org47422609.crm.dynamics.com"),
+				    dbo_account = Source{[Schema="dbo",Item="account"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(dbo_account, each [ep_region] <> null and [ep_region] <> ""),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"systemuser(modifiedby)", "systemuser(modifiedonbehalfby)", "systemuser(owninguser)", "systemuser(preferredsystemuserid)", "task", "team", "transactioncurrency", "slakpiinstance", "socialactivity(accountid)", "socialactivity(accountid) 2", "socialactivity(accountid) 3", "socialprofile", "systemuser(createdby)", "systemuser(createdonbehalfby)", "powerpagecomponent_mspp_webrole_account", "powerpagesusermapping", "processsession", "processstage", "recurringappointmentmaster", "sharepointdocumentlocation", "sla(slaid)", "sla(slainvokedid)", "fax(accountid)", "letter", "phonecall", "postfollow", "contact(accountid)", "contact(accountid) 2", "contact(primarycontactid)", "customeraddress", "email(accountid)", "email(accountid) 2", "email(accountid) 3", "accountcategorycode", "customersizecode", "preferredcontactmethodcode", "customertypecode", "accountratingcode", "industrycode", "territorycode", "accountclassificationcode", "businesstypecode", "owningbusinessunit", "traversedpath", "owninguser", "shippingmethodcode", "primarycontactid", "participatesinworkflow", "paymenttermscode", "accountnumber", "revenue", "numberofemployees", "description", "marketcap", "sharesoutstanding", "tickersymbol", "stockexchange", "sic", "ownershipcode", "websiteurl", "ftpsiteurl", "emailaddress1", "emailaddress2", "emailaddress3", "donotphone", "donotfax", "telephone1", "donotemail", "telephone2", "fax", "telephone3", "donotpostalmail", "donotbulkemail", "donotbulkpostalmail", "creditlimit", "createdon", "createdby", "modifiedon", "modifiedby", "parentaccountid", "aging30", "statecode", "aging60", "statuscode", "aging90", "primarycontactidname", "parentaccountidname", "address1_addressid", "address1_addresstypecode", "address1_name", "address1_primarycontactname", "address1_line1", "address1_line2", "address1_line3", "address1_city", "address1_stateorprovince", "address1_county", "address1_country", "address1_postofficebox", "address1_postalcode", "address1_utcoffset", "creditonhold", "address1_freighttermscode", "address1_upszone", "address1_latitude", "address1_telephone1", "address1_longitude", "address1_shippingmethodcode", "address1_telephone2", "address1_telephone3", "address1_fax", "address2_addressid", "address2_addresstypecode", "address2_name", "address2_primarycontactname", "address2_line1", "address2_line2", "address2_line3", "address2_city", "address2_stateorprovince", "address2_county", "address2_country", "address2_postofficebox", "address2_postalcode", "address2_utcoffset", "address2_freighttermscode", "address2_upszone", "address2_latitude", "address2_telephone1", "address2_longitude", "address2_shippingmethodcode", "address2_telephone2", "address2_telephone3", "address2_fax", "createdbyname", "modifiedbyname", "ownerid", "owneridname", "donotfaxname", "donotphonename", "donotbulkpostalmailname", "creditonholdname", "donotemailname", "isprivatename", "donotpostalmailname", "participatesinworkflowname", "donotbulkemailname", "address1_shippingmethodcodename", "industrycodename", "accountratingcodename", "ownershipcodename", "accountclassificationcodename", "customersizecodename", "statecodename", "shippingmethodcodename", "address1_freighttermscodename", "businesstypecodename", "address2_freighttermscodename", "accountcategorycodename", "paymenttermscodename", "preferredcontactmethodcodename", "territorycodename", "customertypecodename", "address1_addresstypecodename", "address2_shippingmethodcodename", "address2_addresstypecodename", "preferredappointmentdaycode", "preferredsystemuserid", "preferredappointmenttimecode", "merged", "donotsendmm", "masterid", "lastusedincampaign", "preferredappointmenttimecodename", "preferredappointmentdaycodename", "preferredsystemuseridname", "mergedname", "masteraccountidname", "donotsendmarketingmaterialname", "exchangerate", "utcconversiontimezonecode", "overriddencreatedon", "timezoneruleversionnumber", "importsequencenumber", "transactioncurrencyid", "creditlimit_base", "transactioncurrencyidname", "aging30_base", "revenue_base", "aging90_base", "marketcap_base", "aging60_base", "preferredsystemuseridyominame", "parentaccountidyominame", "masteraccountidyominame", "primarycontactidyominame", "owneridyominame", "yominame", "createdbyyominame", "modifiedbyyominame", "createdonbehalfby", "createdonbehalfbyname", "createdonbehalfbyyominame", "modifiedonbehalfby", "modifiedonbehalfbyname", "modifiedonbehalfbyyominame", "owningteam", "stageid", "processid", "entityimage_url", "address2_composite", "address1_composite", "entityimageid", "timespentbymeonemailandmeetings", "createdbyexternalparty", "createdbyexternalpartyname", "createdbyexternalpartyyominame", "modifiedbyexternalparty", "modifiedbyexternalpartyname", "modifiedbyexternalpartyyominame", "primarysatoriid", "slaid", "slaname", "slainvokedid", "onholdtime", "lastonholdtime", "slainvokedidname", "followemail", "followemailname", "marketingonly", "marketingonlyname", "owningbusinessunitname", "adx_createdbyipaddress", "adx_createdbyusername", "adx_modifiedbyipaddress", "adx_modifiedbyusername", "msa_managingpartneridname", "msa_managingpartneridyominame", "statuscodename", "primarytwitterid", "msa_managingpartnerid", "account(accountid)", "account(accountid) 2", "account(accountid) 3", "account(masterid)", "account(msa_managingpartnerid)", "account(parentaccountid)", "actioncard", "activityparty", "activitypointer", "adx_invitation", "adx_inviteredemption", "adx_portalcomment", "annotation", "appointment", "asyncoperation", "businessunit", "connection(accountid)", "connection(accountid) 2"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,7 @@
+role 'Regional Manager - Central'
+	modelPermission: read
+
+	tablePermission Accounts = [Region] == "Central"
+
+	annotation PBI_Id = 82c4f47d3e5746a5aa97926f3fb2f940
+

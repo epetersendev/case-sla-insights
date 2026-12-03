@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CaseSLAInsights"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cfd9d6ae-2d68-46e2-8d26-868f20367ece"
+  }
+}
