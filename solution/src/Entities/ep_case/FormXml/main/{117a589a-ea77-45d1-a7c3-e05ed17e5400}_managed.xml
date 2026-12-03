@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{117a589a-ea77-45d1-a7c3-e05ed17e5400}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{699d7ac0-f933-443e-9315-67ce302a26e3}" IsUserDefined="1" name="general_tab">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{9d535e30-1dda-429c-bd07-dec076581612}" name="general_section" columns="11">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{338444c0-91fc-4937-b9af-6a3bb67bbc66}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ep_name" />
+                      </cell>
+                      <cell id="{0db7d2e3-f2db-4883-a15e-a2235ffc01e6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_title" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ep_title" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b37c16a9-56b1-4222-8337-67587f3a67e0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_account" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ep_account" disabled="false" />
+                      </cell>
+                      <cell id="{8c9cc912-391e-43f2-9723-28a0722b267b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_agent" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ep_agent" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5d301fd8-a6c5-4be4-9d04-3d5dee52c946}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_category" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ep_category" disabled="false" />
+                      </cell>
+                      <cell id="{e7f345b1-c55d-416f-8f47-4366b1c24003}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_priority" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ep_priority" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cd72fcb4-d61f-46e7-868a-e01255614293}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_origin" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ep_origin" disabled="false" />
+                      </cell>
+                      <cell id="{afce27bd-9ccf-4e44-9098-5f12bd6a1091}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_queue" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ep_queue" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{18c2c628-1c9d-4be8-96b4-b5b3618a88de}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_casestatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ep_casestatus" disabled="false" />
+                      </cell>
+                      <cell id="{4f95d60d-fa23-4166-85bb-d5da789265f2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_openedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ep_openedon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d0f46f55-f025-4aeb-870f-305b9dccab79}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_firstresponseby" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ep_firstresponseby" disabled="false" />
+                      </cell>
+                      <cell id="{6be30735-4184-4f6c-820d-be4317b21460}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_firstresponseon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ep_firstresponseon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1346839d-a415-493e-9d0d-e5ee6e6582b5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_resolveby" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ep_resolveby" disabled="false" />
+                      </cell>
+                      <cell id="{10be8a3b-0daa-4252-91b6-11c17bb877ab}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_resolvedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ep_resolvedon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f362101d-d34e-451f-88d2-2722bc9a5972}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                      <cell id="{e92fd9e8-cf2b-4ee0-8e09-74021dcede65}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ep_csat" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="ep_csat" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{a6853e3f-698f-4cdf-9e31-d9c70b2ee957}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{8775de2a-407c-4b3b-94e6-98da66cc703d}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{d57f4e75-9ea3-4221-b186-49c18b1cad7f}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{57b3390c-91a5-46f8-91dc-fc8ed6459fd6}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{d3eb6380-2d6f-4db9-ba69-8214b2b6de2e}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{c960cd39-815d-4b2a-9d70-e157a8bdfe54}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{b46b02a2-8f14-4046-9368-e85cf4915c43}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{e6c38147-a79e-4b6d-8a1f-5f657e948f0b}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
