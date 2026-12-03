@@ -10,8 +10,12 @@ same 1,500 cases).
 | Folder | Contents |
 |---|---|
 | `data/` | Data generator and the CSVs it writes |
-| `powerbi/` | DAX for the date table, calculated columns, and measures; the `.pbix` once built |
+| `powerbi/` | The Power BI project (`.pbip`: report and semantic model) and `measures.dax` with every table, column, and measure |
 | `solution/` | Exported Dataverse solution (tables and columns) |
 | `docs/screenshots/` | Report screenshots |
 
-See [BUILD-GUIDE.md](BUILD-GUIDE.md) for the step-by-step build.
+![Overview page](docs/screenshots/overview.png)
+
+To open the report, clone the repo and open `powerbi/CaseSLAInsights.pbip` in Power BI Desktop,
+then point the Dataverse source at your own environment and refresh. To rebuild everything from
+scratch, including the Dataverse tables, see [BUILD-GUIDE.md](BUILD-GUIDE.md).

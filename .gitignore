@@ -3,3 +3,7 @@ Thumbs.db
 ~$*
 __pycache__/
 /.vs
+
+# Power BI project: per-machine files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
