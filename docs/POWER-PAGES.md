@@ -131,11 +131,56 @@ yet. Go to make.powerpages.microsoft.com > Test environment > **Inactive sites**
 Web role assignments are contact data, not solution data, so assign the role to the Test contacts
 again.
 
+### 8. My Documents: contact-scoped file upload
+Each signed-in contact can upload files that only they can see, including other contacts at the
+same company. Files are stored in a Dataverse **File** column (SharePoint integration needs a
+tenant admin, so it was out of scope).
+
+**Table:** Portal Upload (`ep_portalupload`) in the Case SLA Insights solution, with a Contact
+lookup `ep_contact` (relationship `ep_portalupload_Contact_contact`) and a File column `ep_file`
+(10 MB max). The main form shows Name and File, with Owner hidden.
+
+**Permissions** (both linked to Customer Users, with the role id in the component content JSON):
+
+| Permission | Table | Scope | Privileges |
+|---|---|---|---|
+| Portal Uploads - own | ep_portalupload | Contact, via `ep_portalupload_Contact_contact` | Read, Create, Write, Append |
+| Contact - self | contact | Self | Read, Append To |
+
+Contact - self with Append To is what lets the form link the new row to the signed-in contact.
+
+**Forms and page:**
+- **Upload a Document**: a basic form (Insert) with **Associate current portal user** on
+  `ep_contact`. A File column can't take a file until the row exists, so this step only saves
+  the name, then redirects to the My Documents page with `?id=<new row>`.
+- **Attach a File**: a basic form (Edit, record from query string `id`) where the file is
+  uploaded. The page shows one form or the other depending on whether `id` is present.
+- **My Documents List** web template (`site/web-templates/my-documents-list.liquid`): Liquid
+  fetchxml list with download links to `/_api/ep_portaluploads(<id>)/ep_file/$value`.
+- Site settings `Webapi/ep_portalupload/enabled` = true and `Webapi/ep_portalupload/fields` =
+  `ep_name,ep_file,ep_contact`, so downloads work through the portal Web API.
+- Page permission: My Documents - Customer Users only (Restrict Read).
+
+Set the form's on-success redirect with **Redirect to web page** (the lookup), not a relative
+URL. With `/my-documents/` in Redirect URL, the save worked but the portal returned a 500.
+
+Results from the 2026-12-11 run (contacts A and B both at company A, both Customer Users):
+
+| Test | Expected | Result |
+|---|---|---|
+| A uploads two files | Files saved on A's rows, listed, downloadable | Pass |
+| A opens the list | Only A's documents | Pass: B's document not shown |
+| A requests B's file, row and update through `/_api` | Denied | Pass: 403 on download, read and update |
+| A opens B's row in the edit form (`?id=`) | Denied | Pass: "You don't have the appropriate permissions." |
+| A row moved from A to B in Dataverse | A loses access | Pass after cache clear: hidden from list, download 403 |
+| Anonymous page, API and file requests | Sign-in | Pass: 302 to sign-in |
+
 ## Next slices
 - **Submit a case:** a Basic form (Insert) on Case, with Create and Append To privileges, and
   `ep_account` set from the user's company in a Liquid or form metadata default.
 - **Case detail page:** an Edit/Read-only form linked from the list.
-- **Web API:** site settings `Webapi/ep_case/enabled` = true and `Webapi/ep_case/fields`, plus a
-  small JavaScript widget that respects the same table permissions.
+- **Web API for cases:** the same site settings pattern as My Documents (`Webapi/ep_case/...`),
+  plus a small JavaScript widget that respects the case table permission.
+- **Delete own documents:** add Delete to Portal Uploads - own and a delete button.
 - **Deployment settings:** add `deploymentSettings.test.json` when the site needs
   environment-specific values.

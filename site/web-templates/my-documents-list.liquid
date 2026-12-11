@@ -1,0 +1,13 @@
+{% comment %}My Documents list. The fetchxml tag applies table permissions (Portal Uploads - own, Contact scope), so each contact sees only rows where ep_contact is them. Downloads go through the portal Web API, which applies the same permission.{% endcomment %}
+{% if user %}
+{% fetchxml my_docs %}
+<fetch mapping="logical" count="50"><entity name="ep_portalupload"><attribute name="ep_portaluploadid" /><attribute name="ep_name" /><attribute name="ep_file_name" /><attribute name="createdon" /><order attribute="createdon" descending="true" /></entity></fetch>
+{% endfetchxml %}
+{% assign rows = my_docs.results.entities %}
+{% if rows.size == 0 %}<div class="alert alert-info" role="status">You haven't uploaded any documents yet.</div>
+{% else %}
+<table class="table table-striped"><thead><tr><th>Name</th><th>File</th><th>Uploaded</th></tr></thead><tbody>
+{% for d in rows %}<tr><td>{{ d.ep_name | escape }}</td><td>{% if d.ep_file_name %}<a href="/_api/ep_portaluploads({{ d.ep_portaluploadid }})/ep_file/$value" download="{{ d.ep_file_name | escape }}">{{ d.ep_file_name | escape }}</a>{% else %}<span class="text-muted">No file</span>{% endif %}</td><td>{{ d.createdon | date: 'MMM d, yyyy h:mm tt' }}</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% endif %}
