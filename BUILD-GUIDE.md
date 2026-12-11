@@ -110,7 +110,9 @@ Web API instead. It's a good second portfolio talking point, but the wizard is f
 
 Open `powerbi/measures.dax` and follow it in order:
 
-1. Create the **Date** table, mark it as a date table, and sort Month by Month Sort.
+1. Create the **Date** table, mark it as a date table, and sort Month by Month Sort. Turn off
+   File > Options > Current file > Data Load > **Auto date/time** so Power BI doesn't add a
+   hidden date table for every date column.
 2. Add the calculated columns on Cases (Opened Date, Resolved Date, hours, SLA met flags, age).
 3. Relationships (Model view):
    - Cases[ep_account] → Accounts[accountid]
@@ -165,8 +167,10 @@ set as the report tooltip for the category and agent visuals.
 
 ## 9. Publish and capture the portfolio evidence
 
-1. Save as a Power BI project, `powerbi/CaseSLAInsights.pbip`. Publish to **My workspace** (a free Power BI account
-   works for this).
+1. Save as a Power BI project (File > Save as > **Power BI project files (\*.pbip)**),
+   `powerbi/CaseSLAInsights.pbip`. The per-machine `.pbi/localSettings.json` and
+   `.pbi/cache.abf` files are already in `.gitignore`. Publish to **My workspace** (a free
+   Power BI account works for this).
 2. Do **not** use "Publish to web" unless you're sure the data is all synthetic (it is here, but
    say so on the page).
 3. Take screenshots of each page at 1600 px wide: Overview, Backlog & workload, a drill-through

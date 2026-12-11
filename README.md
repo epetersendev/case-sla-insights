@@ -20,3 +20,26 @@ same 1,500 cases).
 To open the report, clone the repo and open `powerbi/CaseSLAInsights.pbip` in Power BI Desktop,
 then point the Dataverse source at your own environment and refresh. To rebuild everything from
 scratch, including the Dataverse tables, see [BUILD-GUIDE.md](BUILD-GUIDE.md).
+
+## Power BI project layout
+
+The report is saved in the [Power BI Project](https://learn.microsoft.com/power-bi/developer/projects/projects-overview)
+(PBIP) format, so the report and semantic model are text files and Git shows what changed in a
+visual, measure, relationship, or role.
+
+```
+powerbi/
+├── CaseSLAInsights.pbip              <- open this in Power BI Desktop
+├── CaseSLAInsights.Report/           <- pages and visuals (JSON)
+└── CaseSLAInsights.SemanticModel/    <- data model (TMDL)
+    └── definition/
+        ├── relationships.tmdl
+        ├── roles/                    <- Regional Manager - Central / East / West
+        └── tables/                   <- Accounts, Cases, Agents, Date, _Measures
+```
+
+- **The data cache is not committed**, so the report opens empty after a fresh clone until you
+  refresh. Per-machine `.pbi/` files are in `.gitignore`.
+- **Auto date/time is off.** Date filtering and time intelligence use the `Date` table.
+- **To make changes**, edit in Power BI Desktop and save, then commit the changed files. You can
+  also edit the TMDL or JSON directly with Power BI Desktop closed.
