@@ -1,0 +1,56 @@
+{% comment %}
+  My Cases summary: open and overdue case counts for the signed-in customer.
+
+  Paste into a Web Template named "My Cases Summary" and include it on the My Cases
+  page with {% include 'My Cases Summary' %}.
+
+  The fetchxml tag applies table permissions, so these counts cover only the cases
+  the user's web role can read (Account scope: their company's cases). There is no
+  account filter here on purpose: the permission does the filtering.
+
+  ep_casestatus values (from solution/src/Entities/ep_case/Entity.xml):
+    122190000 = Active, 122190001 = Resolved, 122190002 = Cancelled
+{% endcomment %}
+
+{% assign status_active = 122190000 %}
+{% assign now_utc = now | date_to_iso8601 %}
+
+{% if user %}
+  {% fetchxml open_cases %}
+  <fetch mapping="logical" returntotalrecordcount="true" count="5000">
+    <entity name="ep_case">
+      <attribute name="ep_caseid" />
+      <filter>
+        <condition attribute="ep_casestatus" operator="eq" value="{{ status_active }}" />
+      </filter>
+    </entity>
+  </fetch>
+  {% endfetchxml %}
+
+  {% fetchxml overdue_cases %}
+  <fetch mapping="logical" returntotalrecordcount="true" count="5000">
+    <entity name="ep_case">
+      <attribute name="ep_caseid" />
+      <filter>
+        <condition attribute="ep_casestatus" operator="eq" value="{{ status_active }}" />
+        <condition attribute="ep_resolveby" operator="lt" value="{{ now_utc }}" />
+      </filter>
+    </entity>
+  </fetch>
+  {% endfetchxml %}
+
+  <div class="row" style="margin-bottom: 1.5rem;">
+    <div class="col-sm-6">
+      <div class="panel panel-default"><div class="panel-body">
+        <h3 style="margin-top: 0;">{{ open_cases.results.total_record_count }}</h3>
+        <p>Open cases</p>
+      </div></div>
+    </div>
+    <div class="col-sm-6">
+      <div class="panel panel-default"><div class="panel-body">
+        <h3 style="margin-top: 0;">{{ overdue_cases.results.total_record_count }}</h3>
+        <p>Open and past the resolve-by target</p>
+      </div></div>
+    </div>
+  </div>
+{% endif %}
