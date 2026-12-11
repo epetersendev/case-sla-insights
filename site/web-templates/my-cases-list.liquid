@@ -1,0 +1,17 @@
+{% comment %}My Cases list. The fetchxml tag applies table permissions (Cases - own company, Account scope), so there is no account filter here. With ?id=<case guid> it shows one case; a case from another company returns no row.{% endcomment %}
+{% assign case_id = request.params['id'] %}
+{% if user %}
+{% fetchxml my_cases %}
+<fetch mapping="logical" count="50"><entity name="ep_case"><attribute name="ep_caseid" /><attribute name="ep_name" /><attribute name="ep_title" /><attribute name="ep_category" /><attribute name="ep_priority" /><attribute name="ep_casestatus" /><attribute name="ep_openedon" /><attribute name="ep_resolveby" />{% if case_id %}<filter><condition attribute="ep_caseid" operator="eq" value="{{ case_id | escape }}" /></filter>{% endif %}<order attribute="ep_openedon" descending="true" /></entity></fetch>
+{% endfetchxml %}
+{% assign rows = my_cases.results.entities %}
+{% if case_id %}<p><a href="./">Back to all cases</a></p>{% endif %}
+{% if rows.size == 0 %}
+<div class="alert alert-info" role="status">{% if case_id %}Case not found.{% else %}No cases for your company.{% endif %}</div>
+{% else %}
+<table class="table table-striped"><thead><tr><th>Case</th><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Opened</th><th>Resolve by</th></tr></thead><tbody>
+{% for c in rows %}<tr><td><a href="?id={{ c.ep_caseid }}">{{ c.ep_name | escape }}</a></td><td>{{ c.ep_title | escape }}</td><td>{{ c.ep_category.label }}</td><td>{{ c.ep_priority.label }}</td><td>{{ c.ep_casestatus.label }}</td><td>{{ c.ep_openedon | date: 'MMM d, yyyy' }}</td><td>{{ c.ep_resolveby | date: 'MMM d, yyyy' }}</td></tr>{% endfor %}
+</tbody></table>
+{% unless case_id %}<p class="text-muted">Showing the {{ rows.size }} most recent cases.</p>{% endunless %}
+{% endif %}
+{% endif %}

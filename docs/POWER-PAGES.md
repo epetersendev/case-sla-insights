@@ -11,9 +11,8 @@ submission, case detail pages, and the Web API come later.
 
 ```
  Contact (signed in)                     Web role                 Table permissions
- parentcustomerid = Account A  ---->  "Customer Users"  ---->  Account (Account scope, Read)
-                                                               Case    (Account scope, Read,
-                                                                        via ep_case_account_account)
+ parentcustomerid = Account A  ---->  "Customer Users"  ---->  Case (Account scope, Read,
+                                                                     via ep_case_account_account)
  Result: lists, forms and Liquid fetchxml return only cases where ep_account = Account A.
 ```
 
@@ -60,18 +59,29 @@ Design studio > **Security** > **Table permissions** > **New permission**:
 | Cases - own company | Case (`ep_case`) | Account | `ep_case_account_account` | Read | Customer Users |
 
 ### 5. Build the My Cases page
-1. **Pages** > **+ Page**: **My Cases**, blank layout.
-2. Add a **List** component: table **Case**, view **Portal - My Cases**. Leave *table
-   permissions* on (the default). If the studio offers to create permissions, say no, because
-   step 4 already created them.
-3. Above the list, add the open/overdue summary:
-   - Open the **Portal Management** app > **Web Templates** > New: name **My Cases Summary**, website =
-     this site, source = the contents of
-     [`site/web-templates/my-cases-summary.liquid`](../site/web-templates/my-cases-summary.liquid).
-   - Back in design studio, edit the page code (**Edit code** opens VS Code for the Web) and add
-     `{% include 'My Cases Summary' %}` above the list.
-4. **Set up** > page permissions for My Cases: **Restrict read** to **Customer Users**.
-5. **Sync** the site.
+1. Create two web templates (**Portal Management** app > **Web Templates** > New, website =
+   this site):
+   - **My Cases Summary**: [`site/web-templates/my-cases-summary.liquid`](../site/web-templates/my-cases-summary.liquid)
+     (open and overdue counts).
+   - **My Cases List**: [`site/web-templates/my-cases-list.liquid`](../site/web-templates/my-cases-list.liquid)
+     (the 50 most recent cases; `?id=<case guid>` shows a single case).
+   Both use the Liquid `fetchxml` tag, which applies table permissions, so neither has an
+   account filter.
+2. **Pages** > **+ Page**: **My Cases**, blank layout. Page content:
+   `{% include 'My Cases Summary' %}` followed by `{% include 'My Cases List' %}`.
+3. Page permission on My Cases: **Restrict read**, web role **Customer Users**.
+4. **Sync** the site, or clear the cache at `/_services/about`.
+
+Why a Liquid list instead of the studio's List component: the List kept failing with
+"Sequence contains no matching element" on the Portal - My Cases view, and the Liquid version
+makes the "change the ID in the URL" test possible.
+
+**Check that each piece reached Dataverse.** In this build the design studio showed "Saved"
+for a page that was gone after a reload. Query the `mspp_webpages`, `mspp_entitypermissions`
+and `mspp_webpageaccesscontrolrules` tables (or open them in the Portal Management app) after
+each step. Components created through the Web API instead of the studio also need the role
+in their `powerpagecomponent.content` JSON (`adx_entitypermission_webrole` or
+`adx_webpageaccesscontrolrule_webrole`); a relationship link alone isn't applied at runtime.
 
 ### 6. Create test users and test the security
 Sign-in uses the site's default **Microsoft Entra ID** provider, so test users are users in
@@ -85,15 +95,20 @@ your developer tenant.
 4. Give `portal.alpha` the **Customer Users** web role. Leave `portal.beta` with no role for
    now.
 
-Check each of these and take screenshots for the README:
+A single test contact also works: switch its Company Name and web role between runs and clear
+the cache each time. If that contact is a site **Administrator** (the site creator is), it can
+open every page through the Administrators role's Grant Change on Home, so the "no role" test
+only checks the data, not the page permission.
 
-| Test | Expected |
-|---|---|
-| Anonymous visitor opens /my-cases | Sign-in prompt or access denied, no data |
-| `portal.beta` (signed in, no role) opens /my-cases | Access denied (page permission) |
-| `portal.alpha` opens /my-cases | Only cases whose Account is alpha's company. The count matches a filtered view in the model-driven app. |
-| Give beta the role, then compare | Beta sees a different set of cases, none of alpha's |
-| Summary tiles | Open and overdue counts cover only the user's company |
+Results from the 2026-12-11 run (company A: 70 cases, 1 open; company B: 61 cases, 2 open):
+
+| Test | Expected | Result |
+|---|---|---|
+| Anonymous visitor opens /my-cases | Sign-in prompt, no data | Pass |
+| Signed in, no Customer Users role | No case data | Pass: 0 rows, 0 counts (page shell loaded because the contact was an Administrator) |
+| Company A | Only company A's cases | Pass: 50 of 50 rows company A; counts 1 and 1 match Dataverse |
+| Company B | Only company B's cases | Pass: 50 of 50 rows company B; counts 2 and 2 |
+| A company B case ID in `?id=` while signed in as A, and the reverse | No data | Pass: "Case not found"; the user's own case by ID opens |
 
 If the list is empty for alpha, check these in order: the contact's Company Name is set, the
 web role is assigned, the case permission's relationship is `ep_case_account_account`, and you
@@ -101,8 +116,10 @@ ran **Sync** or cleared the cache (`/_services/about` > Clear cache).
 
 ### 7. Put the site under source control
 1. In the **Case SLA Insights** solution: **Add existing** > **Site** > Case SLA Customer
-   Portal. That adds the site and its components (pages, web roles, table permissions,
-   templates) to the solution.
+   Portal, with **Include all objects**. That adds the site and its components (pages, web
+   roles, table permissions, templates) to the solution. Components created later are not
+   added automatically: add them as **Site Component** (or with `AddSolutionComponent`) before
+   exporting.
 2. Run **Export from Dev** in GitHub Actions, as usual (see [ALM.md](ALM.md)). The PR shows the
    site components as XML.
 3. Optional readable copy: run `pac pages download --path site/download --webSiteId <id>
