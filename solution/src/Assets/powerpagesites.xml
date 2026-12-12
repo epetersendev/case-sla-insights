@@ -1,0 +1,12 @@
+<powerpagesites>
+  <powerpagesite powerpagesiteid="d5c06738-c567-4b26-9e70-c4c3c2ef23c3">
+    <content>{"defaultlanguage":"038faef3-1056-41d0-a049-5defb0cf4c88","footerwebtemplateid":"84a78e36-373a-42cf-99d5-92081faee641","headerwebtemplateid":"56c92c58-1961-4eb9-bfce-00d2d21f10df","website_language":1033,"defaultbotconsumerid":"4502106e-67f3-f111-84e9-6045bd03d164"}</content>
+    <datamodelversion>2.0</datamodelversion>
+    <enhancedauthorization>0</enhancedauthorization>
+    <iscustomizable>1</iscustomizable>
+    <name>Case SLA Customer Portal - casesla-portal</name>
+    <primarydomainname>casesla-portal.powerappsportals.com</primarydomainname>
+    <statecode>0</statecode>
+    <statuscode>1</statuscode>
+  </powerpagesite>
+</powerpagesites>

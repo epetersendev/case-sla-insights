@@ -1,0 +1,26 @@
+<powerpagecomponent powerpagecomponentid="ebbc6094-aaf5-f111-84ea-70a8a5b24aa6">
+  <content>{
+  "title": "My Documents",
+  "partialurl": "my-documents",
+  "isroot": true,
+  "hiddenfromsitemap": false,
+  "displayorder": 3,
+  "parentpageid": "4b007ca7-701e-4460-8a50-00866794377b",
+  "pagetemplateid": "00c19894-55fc-49d4-8074-0667d753186d",
+  "publishingstateid": "3505a93a-6387-4480-b119-5342efa10931",
+  "enablerating": false,
+  "sharedpageconfiguration": true,
+  "feedbackpolicy": 756150000,
+  "isofflinecached": false,
+  "excludefromsearch": false
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>My Documents</name>
+  <powerpagecomponenttype>2</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>d5c06738-c567-4b26-9e70-c4c3c2ef23c3</powerpagesiteid>
+  </powerpagesiteid>
+  <searchcontent>My DocumentsMy Documents</searchcontent>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

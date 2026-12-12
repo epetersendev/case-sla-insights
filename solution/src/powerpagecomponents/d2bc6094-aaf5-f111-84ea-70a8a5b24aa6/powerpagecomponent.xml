@@ -1,0 +1,50 @@
+<powerpagecomponent powerpagecomponentid="d2bc6094-aaf5-f111-84ea-70a8a5b24aa6">
+  <content>{
+  "entityname": "ep_portalupload",
+  "formname": "Information",
+  "mode": 100000000,
+  "entitypermissionsenabled": true,
+  "associatecurrentportaluser": true,
+  "targetentityportaluserlookupattribute": "ep_contact",
+  "showownerfields": false,
+  "onsuccess": 756150001,
+  "submitbuttontext": "Next: attach file",
+  "instructions": "&lt;p&gt;Step 1: name the document. Step 2: attach the file (up to 10 MB). Only you can see what you upload here.&lt;/p&gt;",
+  "appendquerystring": false,
+  "portaluserlookupattributeisactivityparty": false,
+  "attachfileallowmultiple": false,
+  "tooltipenabled": false,
+  "captcharequired": false,
+  "forceallfieldsrequired": false,
+  "attachfilerestrictaccept": false,
+  "populatereferenceentitylookupfield": false,
+  "hideformonsuccess": true,
+  "geolocation_displaymap": false,
+  "attachfile": false,
+  "setentityreference": false,
+  "validationsummarylinksenabled": true,
+  "autogeneratesteps": false,
+  "showcaptchaforauthenticatedusers": false,
+  "redirecturlappendentityidquerystring": true,
+  "referenceentityshowreadonlyform": false,
+  "geolocation_maptype": 756150000,
+  "geolocation_enabled": false,
+  "referencequerystringisprimarykey": true,
+  "showunsupportedfields": false,
+  "recordsourceallowcreateonnull": false,
+  "renderwebresourcesinline": false,
+  "recommendedfieldsrequired": false,
+  "attachfilerequired": false,
+  "redirecturlquerystringname": "id",
+  "redirectwebpage": "ebbc6094-aaf5-f111-84ea-70a8a5b24aa6",
+  "registerstartupscript": "// Step 1 only saves the name; the file is attached on the next step.\n$(document).ready(function () { $('#ep_file').closest('td').hide(); $('#ep_file_label').closest('td').hide(); });"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Upload a Document</name>
+  <powerpagecomponenttype>15</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>d5c06738-c567-4b26-9e70-c4c3c2ef23c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

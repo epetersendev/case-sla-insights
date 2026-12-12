@@ -1,0 +1,31 @@
+<powerpagecomponent powerpagecomponentid="f4bc6094-aaf5-f111-84ea-70a8a5b24aa6">
+  <content>{
+  "title": "My Documents",
+  "partialurl": "my-documents",
+  "isroot": false,
+  "hiddenfromsitemap": false,
+  "displayorder": 3,
+  "parentpageid": "4b007ca7-701e-4460-8a50-00866794377b",
+  "pagetemplateid": "00c19894-55fc-49d4-8074-0667d753186d",
+  "publishingstateid": "3505a93a-6387-4480-b119-5342efa10931",
+  "enablerating": false,
+  "sharedpageconfiguration": true,
+  "feedbackpolicy": 756150000,
+  "isofflinecached": false,
+  "excludefromsearch": false,
+  "rootwebpageid": "ebbc6094-aaf5-f111-84ea-70a8a5b24aa6",
+  "copy": "&lt;div class=\"row sectionBlockLayout text-start\" style=\"display:flex;flex-wrap:wrap;margin:0;min-height:auto;padding:8px;\"&gt;&lt;div class=\"container\" style=\"display:flex;flex-wrap:wrap;\"&gt;&lt;div class=\"col-lg-12 columnBlockLayout\" style=\"flex-grow:1;display:flex;flex-direction:column;min-width:250px;padding:16px;\"&gt;&lt;h1&gt;My Documents&lt;/h1&gt;{% include 'My Documents List' %}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=\"row sectionBlockLayout text-start\" style=\"display:flex;flex-wrap:wrap;margin:0;min-height:auto;padding:8px;\"&gt;&lt;div class=\"container\" style=\"display:flex;flex-wrap:wrap;\"&gt;&lt;div class=\"col-lg-12 columnBlockLayout\" style=\"flex-grow:1;display:flex;flex-direction:column;min-width:250px;padding:16px;\"&gt;{% if request.params['id'] %}&lt;h2&gt;Attach the file&lt;/h2&gt;&lt;p&gt;&lt;a href=\"./\"&gt;Back to my documents&lt;/a&gt;&lt;/p&gt;{% entityform name: 'Attach a File' %}{% else %}&lt;h2&gt;Upload a document&lt;/h2&gt;{% entityform name: 'Upload a Document' %}{% endif %}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>My Documents</name>
+  <powerpagecomponenttype>2</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>d5c06738-c567-4b26-9e70-c4c3c2ef23c3</powerpagesiteid>
+  </powerpagesiteid>
+  <powerpagesitelanguageid>
+    <powerpagesitelanguageid>038faef3-1056-41d0-a049-5defb0cf4c88</powerpagesitelanguageid>
+  </powerpagesitelanguageid>
+  <searchcontent>My Documents&lt;div class="row sectionBlockLayout text-start" style="display:flex;flex-wrap:wrap;margin:0;min-height:auto;padding:8px;"&gt;&lt;div class="container" style="display:flex;flex-wrap:wrap;"&gt;&lt;div class="col-lg-12 columnBlockLayout" style="flex-grow:1;display:flex;flex-direction:column;min-width:250px;padding:16px;"&gt;&lt;h1&gt;My Documents&lt;/h1&gt;{% include 'My Documents List' %}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="row sectionBlockLayout text-start" style="display:flex;flex-wrap:wrap;margin:0;min-height:auto;padding:8px;"&gt;&lt;div class="container" style="display:flex;flex-wrap:wrap;"&gt;&lt;div class="col-lg-12 columnBlockLayout" style="flex-grow:1;display:flex;flex-direction:column;min-width:250px;padding:16px;"&gt;{% if request.params['id'] %}&lt;h2&gt;Attach the file&lt;/h2&gt;&lt;p&gt;&lt;a href="./"&gt;Back to my documents&lt;/a&gt;&lt;/p&gt;{% entityform name: 'Attach a File' %}{% else %}&lt;h2&gt;Upload a document&lt;/h2&gt;{% entityform name: 'Upload a Document' %}{% endif %}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;My Documents</searchcontent>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

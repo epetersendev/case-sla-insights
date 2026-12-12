@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26103.175" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26103.00175">
+<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26103.175" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26111.00171">
   <Entities />
   <Roles />
   <Workflows />
@@ -13,6 +13,24 @@
   <AppModuleSiteMaps />
   <AppModules />
   <EntityDataProviders />
+  <CanvasApps />
+  <powerpagecomponent_powerpagecomponentset>
+    <powerpagecomponent_powerpagecomponent powerpagecomponentidone.powerpagecomponentid="18b8793d-a4f5-f111-84ea-70a8a5b24aa6" powerpagecomponentidtwo.powerpagecomponentid="a8a78878-16f5-f111-84ea-70a8a5b044da">
+      <iscustomizable>1</iscustomizable>
+    </powerpagecomponent_powerpagecomponent>
+    <powerpagecomponent_powerpagecomponent powerpagecomponentidone.powerpagecomponentid="3b18f8a0-aaf5-f111-84ea-70a8a5b24aa6" powerpagecomponentidtwo.powerpagecomponentid="a8a78878-16f5-f111-84ea-70a8a5b044da">
+      <iscustomizable>1</iscustomizable>
+    </powerpagecomponent_powerpagecomponent>
+    <powerpagecomponent_powerpagecomponent powerpagecomponentidone.powerpagecomponentid="c2460ca1-a3f5-f111-84ea-70a8a5b24aa6" powerpagecomponentidtwo.powerpagecomponentid="a8a78878-16f5-f111-84ea-70a8a5b044da">
+      <iscustomizable>1</iscustomizable>
+    </powerpagecomponent_powerpagecomponent>
+    <powerpagecomponent_powerpagecomponent powerpagecomponentidone.powerpagecomponentid="d7165b35-aaf5-f111-84ea-70a8a5b24aa6" powerpagecomponentidtwo.powerpagecomponentid="a8a78878-16f5-f111-84ea-70a8a5b044da">
+      <iscustomizable>1</iscustomizable>
+    </powerpagecomponent_powerpagecomponent>
+    <powerpagecomponent_powerpagecomponent powerpagecomponentidone.powerpagecomponentid="da47412f-aaf5-f111-84ea-70a8a5b24aa6" powerpagecomponentidtwo.powerpagecomponentid="a8a78878-16f5-f111-84ea-70a8a5b044da">
+      <iscustomizable>1</iscustomizable>
+    </powerpagecomponent_powerpagecomponent>
+  </powerpagecomponent_powerpagecomponentset>
   <Languages>
     <Language>1033</Language>
   </Languages>

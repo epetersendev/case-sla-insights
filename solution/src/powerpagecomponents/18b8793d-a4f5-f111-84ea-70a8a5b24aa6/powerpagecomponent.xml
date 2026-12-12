@@ -1,0 +1,18 @@
+<powerpagecomponent powerpagecomponentid="18b8793d-a4f5-f111-84ea-70a8a5b24aa6">
+  <content>{
+  "right": 2,
+  "webpageid": "896e392f-a4f5-f111-84ea-70a8a5b24aa6",
+  "scope": 1,
+  "adx_webpageaccesscontrolrule_webrole": [
+    "a8a78878-16f5-f111-84ea-70a8a5b044da"
+  ]
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>My Cases - Customer Users only</name>
+  <powerpagecomponenttype>10</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>d5c06738-c567-4b26-9e70-c4c3c2ef23c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

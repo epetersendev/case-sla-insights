@@ -1,0 +1,26 @@
+<powerpagecomponent powerpagecomponentid="896e392f-a4f5-f111-84ea-70a8a5b24aa6">
+  <content>{
+  "title": "My Cases",
+  "partialurl": "my-cases",
+  "isroot": true,
+  "hiddenfromsitemap": false,
+  "displayorder": 2,
+  "parentpageid": "4b007ca7-701e-4460-8a50-00866794377b",
+  "pagetemplateid": "00c19894-55fc-49d4-8074-0667d753186d",
+  "publishingstateid": "3505a93a-6387-4480-b119-5342efa10931",
+  "enablerating": false,
+  "sharedpageconfiguration": true,
+  "feedbackpolicy": 756150000,
+  "isofflinecached": false,
+  "excludefromsearch": false
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>My Cases</name>
+  <powerpagecomponenttype>2</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>d5c06738-c567-4b26-9e70-c4c3c2ef23c3</powerpagesiteid>
+  </powerpagesiteid>
+  <searchcontent>My CasesMy Cases</searchcontent>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

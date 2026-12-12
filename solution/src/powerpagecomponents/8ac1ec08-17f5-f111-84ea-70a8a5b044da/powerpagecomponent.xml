@@ -1,0 +1,13 @@
+<powerpagecomponent powerpagecomponentid="8ac1ec08-17f5-f111-84ea-70a8a5b044da">
+  <content>{
+  "source": "{% comment %}My Cases summary: open and overdue counts for the signed-in customer. The fetchxml tag applies table permissions, so no account filter is needed. ep_casestatus 122190000 = Active.{% endcomment %}\n{% assign status_active = 122190000 %}\n{% assign now_utc = now | date_to_iso8601 %}\n{% if user %}\n{% fetchxml open_cases %}\n&lt;fetch mapping=\"logical\" returntotalrecordcount=\"true\" count=\"5000\"&gt;&lt;entity name=\"ep_case\"&gt;&lt;attribute name=\"ep_caseid\" /&gt;&lt;filter&gt;&lt;condition attribute=\"ep_casestatus\" operator=\"eq\" value=\"{{ status_active }}\" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;\n{% endfetchxml %}\n{% fetchxml overdue_cases %}\n&lt;fetch mapping=\"logical\" returntotalrecordcount=\"true\" count=\"5000\"&gt;&lt;entity name=\"ep_case\"&gt;&lt;attribute name=\"ep_caseid\" /&gt;&lt;filter&gt;&lt;condition attribute=\"ep_casestatus\" operator=\"eq\" value=\"{{ status_active }}\" /&gt;&lt;condition attribute=\"ep_resolveby\" operator=\"lt\" value=\"{{ now_utc }}\" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;\n{% endfetchxml %}\n&lt;div class=\"row\" style=\"margin-bottom: 1.5rem;\"&gt;&lt;div class=\"col-sm-6\"&gt;&lt;div class=\"panel panel-default\"&gt;&lt;div class=\"panel-body\"&gt;&lt;h3 style=\"margin-top: 0;\"&gt;{{ open_cases.results.total_record_count }}&lt;/h3&gt;&lt;p&gt;Open cases&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=\"col-sm-6\"&gt;&lt;div class=\"panel panel-default\"&gt;&lt;div class=\"panel-body\"&gt;&lt;h3 style=\"margin-top: 0;\"&gt;{{ overdue_cases.results.total_record_count }}&lt;/h3&gt;&lt;p&gt;Open and past the resolve-by target&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\n{% endif %}"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>My Cases Summary</name>
+  <powerpagecomponenttype>8</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>d5c06738-c567-4b26-9e70-c4c3c2ef23c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

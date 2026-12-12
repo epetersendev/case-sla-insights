@@ -1,0 +1,50 @@
+<powerpagecomponent powerpagecomponentid="6a2abec9-aaf5-f111-84ea-70a8a5b24aa6">
+  <content>{
+  "entityname": "ep_portalupload",
+  "formname": "Information",
+  "mode": 100000001,
+  "entitysourcetype": 756150001,
+  "recordidquerystringparametername": "id",
+  "primarykeyname": "ep_portaluploadid",
+  "entitypermissionsenabled": true,
+  "showownerfields": false,
+  "onsuccess": 756150001,
+  "submitbuttontext": "Save",
+  "recordnotfoundmessage": "&lt;p&gt;Document not found.&lt;/p&gt;",
+  "appendquerystring": false,
+  "portaluserlookupattributeisactivityparty": false,
+  "attachfileallowmultiple": false,
+  "tooltipenabled": false,
+  "captcharequired": false,
+  "forceallfieldsrequired": false,
+  "attachfilerestrictaccept": false,
+  "populatereferenceentitylookupfield": false,
+  "hideformonsuccess": true,
+  "geolocation_displaymap": false,
+  "attachfile": false,
+  "setentityreference": false,
+  "validationsummarylinksenabled": true,
+  "autogeneratesteps": false,
+  "associatecurrentportaluser": false,
+  "showcaptchaforauthenticatedusers": false,
+  "redirecturlappendentityidquerystring": false,
+  "referenceentityshowreadonlyform": false,
+  "geolocation_maptype": 756150000,
+  "geolocation_enabled": false,
+  "referencequerystringisprimarykey": true,
+  "showunsupportedfields": false,
+  "recordsourceallowcreateonnull": false,
+  "renderwebresourcesinline": false,
+  "recommendedfieldsrequired": false,
+  "attachfilerequired": false,
+  "redirectwebpage": "ebbc6094-aaf5-f111-84ea-70a8a5b24aa6"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Attach a File</name>
+  <powerpagecomponenttype>15</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>d5c06738-c567-4b26-9e70-c4c3c2ef23c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

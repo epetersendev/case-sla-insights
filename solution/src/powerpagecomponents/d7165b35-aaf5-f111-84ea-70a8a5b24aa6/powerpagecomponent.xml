@@ -1,0 +1,24 @@
+<powerpagecomponent powerpagecomponentid="d7165b35-aaf5-f111-84ea-70a8a5b24aa6">
+  <content>{
+  "entityname": "Contact - self",
+  "entitylogicalname": "contact",
+  "scope": 756150004,
+  "read": true,
+  "create": false,
+  "write": false,
+  "delete": false,
+  "append": false,
+  "appendto": true,
+  "adx_entitypermission_webrole": [
+    "a8a78878-16f5-f111-84ea-70a8a5b044da"
+  ]
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Contact - self</name>
+  <powerpagecomponenttype>18</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>d5c06738-c567-4b26-9e70-c4c3c2ef23c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

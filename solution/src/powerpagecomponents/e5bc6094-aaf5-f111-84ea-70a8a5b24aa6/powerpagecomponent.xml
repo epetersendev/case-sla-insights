@@ -1,0 +1,13 @@
+<powerpagecomponent powerpagecomponentid="e5bc6094-aaf5-f111-84ea-70a8a5b24aa6">
+  <content>{
+  "source": "{% comment %}My Documents list. The fetchxml tag applies table permissions (Portal Uploads - own, Contact scope), so each contact sees only rows where ep_contact is them. Downloads go through the portal Web API, which applies the same permission.{% endcomment %}\n{% if user %}\n{% fetchxml my_docs %}\n&lt;fetch mapping=\"logical\" count=\"50\"&gt;&lt;entity name=\"ep_portalupload\"&gt;&lt;attribute name=\"ep_portaluploadid\" /&gt;&lt;attribute name=\"ep_name\" /&gt;&lt;attribute name=\"ep_file_name\" /&gt;&lt;attribute name=\"createdon\" /&gt;&lt;order attribute=\"createdon\" descending=\"true\" /&gt;&lt;/entity&gt;&lt;/fetch&gt;\n{% endfetchxml %}\n{% assign rows = my_docs.results.entities %}\n{% if rows.size == 0 %}&lt;div class=\"alert alert-info\" role=\"status\"&gt;You haven't uploaded any documents yet.&lt;/div&gt;\n{% else %}\n&lt;table class=\"table table-striped\"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;File&lt;/th&gt;&lt;th&gt;Uploaded&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;\n{% for d in rows %}&lt;tr&gt;&lt;td&gt;{{ d.ep_name | escape }}&lt;/td&gt;&lt;td&gt;{% if d.ep_file_name %}&lt;a href=\"/_api/ep_portaluploads({{ d.ep_portaluploadid }})/ep_file/$value\" download=\"{{ d.ep_file_name | escape }}\"&gt;{{ d.ep_file_name | escape }}&lt;/a&gt;{% else %}&lt;span class=\"text-muted\"&gt;No file&lt;/span&gt;{% endif %}&lt;/td&gt;&lt;td&gt;{{ d.createdon | date: 'MMM d, yyyy h:mm tt' }}&lt;/td&gt;&lt;/tr&gt;{% endfor %}\n&lt;/tbody&gt;&lt;/table&gt;\n{% endif %}\n{% endif %}"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>My Documents List</name>
+  <powerpagecomponenttype>8</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>d5c06738-c567-4b26-9e70-c4c3c2ef23c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>
