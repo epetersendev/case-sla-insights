@@ -1,0 +1,364 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrCase:
+    Properties:
+      OnVisible: |-
+        =Set(varNow, Now());
+        Set(varConfirm, false);
+        Reset(drpAssign)
+    Children:
+      - hdrCase:
+          Control: CanvasComponent
+          ComponentName: cmpHeader
+          Properties:
+            BackEnabled: =!varConfirm
+            Height: =64
+            OnBack: =Navigate(scrQueue, ScreenTransition.None)
+            ShowBack: =true
+            Title: =varCase.'Case Number'
+            Width: =Parent.Width
+      - lblCaseTitle:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrText
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =52
+            OnSelect: =
+            Role: =TextRole.Heading2
+            Size: =16
+            Text: =varCase.Title
+            Width: =Parent.Width - 40
+            X: =20
+            Y: =80
+      - lblCaseBadge:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =Color.White
+            Fill: =SlaColor(varCase.'Resolve By', varNow, varCase.'Case Status' = 'Case Status (Cases)'.Active)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =30
+            OnSelect: =
+            Size: =11
+            Text: =SlaText(varCase.'Resolve By', varNow, varCase.'Case Status' = 'Case Status (Cases)'.Active, Text(varCase.'Case Status'))
+            Width: =140
+            X: =20
+            Y: =138
+      - galFacts:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="Case details"
+            Height: =4 * 58
+            Items: |-
+              =Table(
+                  {Label: "Customer", Info: varCase.Account.'Account Name'},
+                  {Label: "Service tier", Info: Text(LookUp(Accounts, Account = varCase.Account.Account).'Service Tier')},
+                  {Label: "Priority", Info: Text(varCase.Priority)},
+                  {Label: "Queue", Info: Text(varCase.Queue)},
+                  {Label: "Category", Info: Text(varCase.Category)},
+                  {Label: "Assigned to", Info: Coalesce(varCase.Agent.'Agent Name', "Unassigned")},
+                  {Label: "First response", Info: If(IsBlank(varCase.'First Response On'), "Due " & Text(varCase.'First Response By', If(IsPhone, "mmm d, h:mm AM/PM", "mmm d, yyyy h:mm AM/PM")), Text(varCase.'First Response On', If(IsPhone, "mmm d, h:mm AM/PM", "mmm d, yyyy h:mm AM/PM")))},
+                  {Label: "Resolve by", Info: Text(varCase.'Resolve By', If(IsPhone, "mmm d, h:mm AM/PM", "mmm d, yyyy h:mm AM/PM"))}
+              )
+            OnSelect: =
+            ShowScrollbar: =false
+            TabIndex: =0
+            TemplatePadding: =0
+            TemplateSize: =58
+            Width: =Parent.Width - 40
+            WrapCount: =2
+            X: =20
+            Y: =180
+          Children:
+            - lblFactName:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =clrMuted
+                  Font: =Font.'Segoe UI'
+                  Height: =20
+                  OnSelect: =
+                  Size: =10
+                  Text: =ThisItem.Label
+                  Width: =Parent.TemplateWidth - 8
+                  Y: =4
+            - lblFactInfo:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =clrText
+                  Font: =Font.'Segoe UI'
+                  Height: =26
+                  OnSelect: =
+                  Size: =12
+                  Text: =ThisItem.Info
+                  Width: =Parent.TemplateWidth - 8
+                  Wrap: =false
+                  Y: =24
+      - rectCaseLine:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =clrLine
+            Height: =1
+            OnSelect: =
+            Width: =Parent.Width - 40
+            X: =20
+            Y: =420
+      - lblAssign:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =24
+            OnSelect: =
+            Size: =10
+            Text: ="Assign to"
+            Width: =200
+            X: =20
+            Y: =426
+      - drpAssign:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            AccessibleLabel: ="Agent to assign"
+            AllowEmptySelection: =true
+            BorderColor: =clrMuted
+            BorderThickness: =1
+            ChevronBackground: =clrBrand
+            ChevronFill: =Color.White
+            ChevronHoverBackground: =clrBrand
+            ChevronHoverFill: =Color.White
+            Color: =clrText
+            Default: =""
+            DisplayMode: =If(!varConfirm && varCase.'Case Status' = 'Case Status (Cases)'.Active, DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =Color.White
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =clrText
+            HoverFill: =clrSurface
+            Items: =Sort(Agents, 'Agent Name')
+            Items.Value: =ep_name
+            SelectionColor: =Color.White
+            SelectionFill: =clrBrand
+            Size: =12
+            Width: =If(IsPhone, Parent.Width - 152, 300)
+            X: =20
+            Y: =450
+      - btnAssign:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =clrBrand
+            BorderThickness: =1
+            Color: =Color.White
+            DisplayMode: =If(!varConfirm && varCase.'Case Status' = 'Case Status (Cases)'.Active && !IsBlank(drpAssign.Selected.Agent), DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =clrBrand
+            FocusedBorderThickness: =3
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =Color.White
+            HoverFill: =ColorFade(clrBrand, 15%)
+            OnSelect: |-
+              =// Reload first, so a stale screen never overwrites someone else's change
+              Refresh(Cases);
+              With(
+                  {latest: LookUp(Cases, Case = varCase.Case)},
+                  If(
+                      IsBlank(latest),
+                      Notify("Not saved: this case no longer exists.", NotificationType.Error),
+                      latest.'Modified On' <> varCase.'Modified On',
+                      Set(varCase, latest);
+                      Notify("Not saved: someone else changed this case. Showing the latest version.", NotificationType.Warning),
+                      IfError(
+                          Set(varCase, Patch(Cases, latest, {Agent: drpAssign.Selected})),
+                          Notify("Not saved: " & FirstError.Message, NotificationType.Error),
+                          Notify("Case assigned.", NotificationType.Success)
+                      )
+                  )
+              )
+            RadiusBottomLeft: =6
+            RadiusBottomRight: =6
+            RadiusTopLeft: =6
+            RadiusTopRight: =6
+            Size: =12
+            Text: ="Assign"
+            Width: =100
+            X: =drpAssign.X + drpAssign.Width + 12
+            Y: =450
+      - btnRespond:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =clrBrand
+            BorderThickness: =1
+            Color: =clrBrand
+            DisplayMode: =If(!varConfirm && varCase.'Case Status' = 'Case Status (Cases)'.Active && IsBlank(varCase.'First Response On'), DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =Color.White
+            FocusedBorderThickness: =3
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =clrBrand
+            HoverFill: =clrSurface
+            OnSelect: |-
+              =// Reload first, so a stale screen never overwrites someone else's change
+              Refresh(Cases);
+              With(
+                  {latest: LookUp(Cases, Case = varCase.Case)},
+                  If(
+                      IsBlank(latest),
+                      Notify("Not saved: this case no longer exists.", NotificationType.Error),
+                      latest.'Modified On' <> varCase.'Modified On',
+                      Set(varCase, latest);
+                      Notify("Not saved: someone else changed this case. Showing the latest version.", NotificationType.Warning),
+                      IfError(
+                          Set(varCase, Patch(Cases, latest, {'First Response On': Now()})),
+                          Notify("Not saved: " & FirstError.Message, NotificationType.Error),
+                          Notify("First response logged.", NotificationType.Success)
+                      )
+                  )
+              )
+            RadiusBottomLeft: =6
+            RadiusBottomRight: =6
+            RadiusTopLeft: =6
+            RadiusTopRight: =6
+            Size: =12
+            Text: ="Log first response"
+            Width: =If(IsPhone, Parent.Width - 40, 220)
+            X: =20
+            Y: =514
+      - btnResolve:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =clrBrand
+            BorderThickness: =1
+            Color: =Color.White
+            DisplayMode: =If(!varConfirm && varCase.'Case Status' = 'Case Status (Cases)'.Active && !IsBlank(varCase.'First Response On'), DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =clrBrand
+            FocusedBorderThickness: =3
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =Color.White
+            HoverFill: =ColorFade(clrBrand, 15%)
+            OnSelect: =Set(varConfirm, true)
+            RadiusBottomLeft: =6
+            RadiusBottomRight: =6
+            RadiusTopLeft: =6
+            RadiusTopRight: =6
+            Size: =12
+            Text: ="Resolve case"
+            Width: =If(IsPhone, Parent.Width - 40, 220)
+            X: =If(IsPhone, 20, 252)
+            Y: =If(IsPhone, 566, 514)
+      - lblResolveHint:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =28
+            OnSelect: =
+            Size: =11
+            Text: ="Log a first response before resolving."
+            Visible: =varCase.'Case Status' = 'Case Status (Cases)'.Active && IsBlank(varCase.'First Response On')
+            Width: =Parent.Width - 40
+            X: =20
+            Y: =If(IsPhone, 616, 564)
+      - rectShade:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(0, 0, 0, 0.5)
+            Height: =Parent.Height
+            OnSelect: =
+            Visible: =varConfirm
+            Width: =Parent.Width
+      - rectDialog:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =Color.White
+            Height: =190
+            OnSelect: =
+            Visible: =varConfirm
+            Width: =Min(Parent.Width - 40, 420)
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =200
+      - lblDialog:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrText
+            Font: =Font.'Segoe UI'
+            Height: =80
+            Live: =Live.Assertive
+            OnSelect: =
+            Text: ="Resolve " & varCase.'Case Number' & "? This closes the case and stamps the resolved time."
+            Visible: =varConfirm
+            Width: =rectDialog.Width - 40
+            X: =rectDialog.X + 20
+            Y: =216
+      - btnConfirmNo:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =clrBrand
+            BorderThickness: =1
+            Color: =clrBrand
+            Fill: =Color.White
+            FocusedBorderThickness: =3
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =clrBrand
+            HoverFill: =clrSurface
+            OnSelect: =Set(varConfirm, false)
+            RadiusBottomLeft: =6
+            RadiusBottomRight: =6
+            RadiusTopLeft: =6
+            RadiusTopRight: =6
+            Size: =12
+            Text: ="Cancel"
+            Visible: =varConfirm
+            Width: =120
+            X: =rectDialog.X + 20
+            Y: =320
+      - btnConfirmYes:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =clrBrand
+            BorderThickness: =1
+            Color: =Color.White
+            Fill: =clrBrand
+            FocusedBorderThickness: =3
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =Color.White
+            HoverFill: =ColorFade(clrBrand, 15%)
+            OnSelect: |-
+              =// Reload first, so a stale screen never overwrites someone else's change
+              Refresh(Cases);
+              With(
+                  {latest: LookUp(Cases, Case = varCase.Case)},
+                  If(
+                      IsBlank(latest),
+                      Notify("Not saved: this case no longer exists.", NotificationType.Error),
+                      latest.'Modified On' <> varCase.'Modified On',
+                      Set(varCase, latest);
+                      Notify("Not saved: someone else changed this case. Showing the latest version.", NotificationType.Warning),
+                      IfError(
+                          Set(varCase, Patch(Cases, latest, {'Case Status': 'Case Status (Cases)'.Resolved, 'Resolved On': Now()})),
+                          Notify("Not saved: " & FirstError.Message, NotificationType.Error),
+                          Notify("Case resolved.", NotificationType.Success)
+                      )
+                  )
+              );
+              Set(varConfirm, false)
+            RadiusBottomLeft: =6
+            RadiusBottomRight: =6
+            RadiusTopLeft: =6
+            RadiusTopRight: =6
+            Size: =12
+            Text: ="Resolve"
+            Visible: =varConfirm
+            Width: =120
+            X: =rectDialog.X + rectDialog.Width - Self.Width - 20
+            Y: =320

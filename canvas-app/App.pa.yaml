@@ -1,0 +1,41 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    Formulas: |-
+      =clrBrand = ColorValue("#1F3A5F");
+      clrText = ColorValue("#1B2430");
+      clrMuted = ColorValue("#556070");
+      clrLine = ColorValue("#D5DBE3");
+      clrSurface = ColorValue("#F4F6F9");
+      clrOverdue = ColorValue("#B42318");
+      clrDueSoon = ColorValue("#8A5300");
+      clrOnTrack = ColorValue("#1B6E3C");
+      IsPhone = App.Width < 640;
+      DueSoonHours = 24;
+      SlaTargets = Table({Level: "High", ResponseHours: 1, ResolveHours: 24}, {Level: "Normal", ResponseHours: 4, ResolveHours: 72}, {Level: "Low", ResponseHours: 8, ResolveHours: 120});
+      // Shared SLA logic, used by the queue and the case screen
+      SlaText(deadline: DateTime, asOf: DateTime, isOpen: Boolean, closedAs: Text): Text =
+          With(
+              {hrs: DateDiff(asOf, deadline, TimeUnit.Hours)},
+              If(
+                  !isOpen, closedAs,
+                  deadline < asOf, "Overdue " & If(-hrs >= 48, RoundDown(-hrs / 24, 0) & "d", -hrs & "h"),
+                  hrs <= DueSoonHours, "Due in " & hrs & "h",
+                  "Due in " & RoundDown(hrs / 24, 0) & "d"
+              )
+          );
+      SlaColor(deadline: DateTime, asOf: DateTime, isOpen: Boolean): Color =
+          If(
+              !isOpen, clrMuted,
+              deadline < asOf, clrOverdue,
+              DateDiff(asOf, deadline, TimeUnit.Hours) <= DueSoonHours, clrDueSoon,
+              clrOnTrack
+          );
+    Theme: =PowerAppsTheme

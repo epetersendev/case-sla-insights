@@ -1,0 +1,382 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrQueue:
+    Properties:
+      OnVisible: =Set(varNow, Now())
+    Children:
+      - hdrQueue:
+          Control: CanvasComponent
+          ComponentName: cmpHeader
+          Properties:
+            BackEnabled: =true
+            Height: =64
+            OnBack: =
+            ShowBack: =false
+            Title: ="Case Triage"
+            Width: =Parent.Width
+      - btnNewCase:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =clrBrand
+            BorderThickness: =1
+            Color: =clrBrand
+            Fill: =Color.White
+            FocusedBorderThickness: =3
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =clrBrand
+            HoverFill: =clrSurface
+            OnSelect: =Navigate(scrNew, ScreenTransition.None)
+            RadiusBottomLeft: =6
+            RadiusBottomRight: =6
+            RadiusTopLeft: =6
+            RadiusTopRight: =6
+            Size: =12
+            Text: ="New case"
+            Width: =110
+            X: =Parent.Width - Self.Width - 16
+            Y: =10
+      - txtSearch:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            AccessibleLabel: ="Search open cases by title"
+            BorderColor: =clrMuted
+            Clear: =true
+            Default: =""
+            DelayOutput: =true
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HintText: ="All titles"
+            Size: =12
+            Width: =If(IsPhone, (Parent.Width - 52) / 2, (Parent.Width - 76) / 4)
+            X: =20
+            Y: =96
+      - drpAgent:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            AccessibleLabel: ="Filter by agent"
+            AllowEmptySelection: =true
+            BorderColor: =clrMuted
+            BorderThickness: =1
+            ChevronBackground: =clrBrand
+            ChevronFill: =Color.White
+            ChevronHoverBackground: =clrBrand
+            ChevronHoverFill: =Color.White
+            Color: =clrText
+            Default: =""
+            Fill: =Color.White
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =clrText
+            HoverFill: =clrSurface
+            Items: =Sort(Agents, 'Agent Name')
+            Items.Value: =ep_name
+            SelectionColor: =Color.White
+            SelectionFill: =clrBrand
+            Size: =12
+            Width: =If(IsPhone, (Parent.Width - 52) / 2, (Parent.Width - 76) / 4)
+            X: =32 + If(IsPhone, (Parent.Width - 52) / 2, (Parent.Width - 76) / 4)
+            Y: =96
+      - drpPriority:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            AccessibleLabel: ="Filter by priority"
+            AllowEmptySelection: =true
+            BorderColor: =clrMuted
+            BorderThickness: =1
+            ChevronBackground: =clrBrand
+            ChevronFill: =Color.White
+            ChevronHoverBackground: =clrBrand
+            ChevronHoverFill: =Color.White
+            Color: =clrText
+            Default: =""
+            Fill: =Color.White
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =clrText
+            HoverFill: =clrSurface
+            Items: =Choices('Priority (Cases)')
+            Items.Value: =Value
+            SelectionColor: =Color.White
+            SelectionFill: =clrBrand
+            Size: =12
+            Width: =If(IsPhone, (Parent.Width - 52) / 2, (Parent.Width - 76) / 4)
+            X: =If(IsPhone, 20, 44 + 2 * If(IsPhone, (Parent.Width - 52) / 2, (Parent.Width - 76) / 4))
+            Y: =If(IsPhone, 168, 96)
+      - drpQueue:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            AccessibleLabel: ="Filter by queue"
+            AllowEmptySelection: =true
+            BorderColor: =clrMuted
+            BorderThickness: =1
+            ChevronBackground: =clrBrand
+            ChevronFill: =Color.White
+            ChevronHoverBackground: =clrBrand
+            ChevronHoverFill: =Color.White
+            Color: =clrText
+            Default: =""
+            Fill: =Color.White
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =clrText
+            HoverFill: =clrSurface
+            Items: =Choices('Queue (Cases)')
+            Items.Value: =Value
+            SelectionColor: =Color.White
+            SelectionFill: =clrBrand
+            Size: =12
+            Width: =If(IsPhone, (Parent.Width - 52) / 2, (Parent.Width - 76) / 4)
+            X: =If(IsPhone, 32 + If(IsPhone, (Parent.Width - 52) / 2, (Parent.Width - 76) / 4), 56 + 3 * If(IsPhone, (Parent.Width - 52) / 2, (Parent.Width - 76) / 4))
+            Y: =If(IsPhone, 168, 96)
+      - lblSearch:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =24
+            OnSelect: =
+            Size: =10
+            Text: ="Search title"
+            Width: =If(IsPhone, (Parent.Width - 52) / 2, (Parent.Width - 76) / 4)
+            X: =20
+            Y: =72
+      - lblAgent:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =24
+            OnSelect: =
+            Size: =10
+            Text: ="Agent"
+            Width: =If(IsPhone, (Parent.Width - 52) / 2, (Parent.Width - 76) / 4)
+            X: =drpAgent.X
+            Y: =72
+      - lblPriority:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =24
+            OnSelect: =
+            Size: =10
+            Text: ="Priority"
+            Width: =If(IsPhone, (Parent.Width - 52) / 2, (Parent.Width - 76) / 4)
+            X: =drpPriority.X
+            Y: =If(IsPhone, 144, 72)
+      - lblQueue:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =24
+            OnSelect: =
+            Size: =10
+            Text: ="Queue"
+            Width: =If(IsPhone, (Parent.Width - 52) / 2, (Parent.Width - 76) / 4)
+            X: =drpQueue.X
+            Y: =If(IsPhone, 144, 72)
+      - lblCounts:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =32
+            Live: =Live.Polite
+            OnSelect: =
+            Size: =12
+            Text: =CountRows(Filter(Cases, 'Case Status' = 'Case Status (Cases)'.Active)) & " open, " & CountRows(Filter(Cases, 'Case Status' = 'Case Status (Cases)'.Active, 'Resolve By' < varNow)) & " overdue"
+            Width: =btnClear.X - 28
+            X: =20
+            Y: =If(IsPhone, 220, 150)
+      - btnRefresh:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =clrBrand
+            BorderThickness: =1
+            Color: =clrBrand
+            Fill: =Color.White
+            FocusedBorderThickness: =3
+            Font: =Font.'Segoe UI'
+            Height: =34
+            HoverColor: =clrBrand
+            HoverFill: =clrSurface
+            OnSelect: |-
+              =Refresh(Cases);
+              Set(varNow, Now())
+            RadiusBottomLeft: =6
+            RadiusBottomRight: =6
+            RadiusTopLeft: =6
+            RadiusTopRight: =6
+            Size: =12
+            Text: ="Refresh"
+            Width: =100
+            X: =Parent.Width - Self.Width - 20
+            Y: =If(IsPhone, 220, 148)
+      - btnClear:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =clrBrand
+            BorderThickness: =1
+            Color: =clrBrand
+            DisplayMode: =If(IsBlank(txtSearch.Text) && IsBlank(drpAgent.Selected.Agent) && IsBlank(drpPriority.Selected.Value) && IsBlank(drpQueue.Selected.Value), DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =Color.White
+            FocusedBorderThickness: =3
+            Font: =Font.'Segoe UI'
+            Height: =34
+            HoverColor: =clrBrand
+            HoverFill: =clrSurface
+            OnSelect: |-
+              =Reset(txtSearch);
+              Reset(drpAgent);
+              Reset(drpPriority);
+              Reset(drpQueue)
+            RadiusBottomLeft: =6
+            RadiusBottomRight: =6
+            RadiusTopLeft: =6
+            RadiusTopRight: =6
+            Size: =12
+            Text: =If(IsPhone, "Clear", "Clear filters")
+            Width: =If(IsPhone, 70, 120)
+            X: =btnRefresh.X - Self.Width - 10
+            Y: =btnRefresh.Y
+      - galCases:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="Open cases, soonest deadline first"
+            Height: =Parent.Height - Self.Y
+            Items: |-
+              =Sort(
+                  Filter(
+                      Cases,
+                      'Case Status' = 'Case Status (Cases)'.Active,
+                      IsBlank(drpAgent.Selected.Agent) || Agent.Agent = drpAgent.Selected.Agent,
+                      IsBlank(drpPriority.Selected.Value) || Priority = drpPriority.Selected.Value,
+                      IsBlank(drpQueue.Selected.Value) || Queue = drpQueue.Selected.Value,
+                      IsBlank(txtSearch.Text) || txtSearch.Text in Title
+                  ),
+                  'Resolve By',
+                  SortOrder.Ascending
+              )
+            OnSelect: =
+            TabIndex: =0
+            TemplatePadding: =0
+            TemplateSize: =If(IsPhone, 104, 76)
+            Width: =Parent.Width - 40
+            X: =20
+            Y: =If(IsPhone, 264, 192)
+          Children:
+            - rectRowBar:
+                Control: Rectangle@2.3.0
+                Properties:
+                  Fill: =SlaColor(ThisItem.'Resolve By', varNow, ThisItem.'Case Status' = 'Case Status (Cases)'.Active)
+                  Height: =Parent.TemplateHeight - 8
+                  OnSelect: =
+                  Width: =6
+            - lblRowTitle:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =clrText
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =28
+                  OnSelect: =
+                  Text: =ThisItem.Title
+                  Width: =Parent.TemplateWidth - 40 - If(IsPhone, 0, 150)
+                  Wrap: =false
+                  X: =20
+                  Y: =6
+            - lblRowInfo:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =clrMuted
+                  Font: =Font.'Segoe UI'
+                  Height: =26
+                  OnSelect: =
+                  Size: =11
+                  Text: =ThisItem.'Case Number' & "  |  " & ThisItem.Account.'Account Name' & "  |  " & Coalesce(ThisItem.Agent.'Agent Name', "Unassigned")
+                  Width: =Parent.TemplateWidth - 40 - If(IsPhone, 0, 150)
+                  Wrap: =false
+                  X: =20
+                  Y: =34
+            - lblRowBadge:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  Color: =Color.White
+                  Fill: =SlaColor(ThisItem.'Resolve By', varNow, ThisItem.'Case Status' = 'Case Status (Cases)'.Active)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =26
+                  OnSelect: =
+                  Size: =11
+                  Text: =SlaText(ThisItem.'Resolve By', varNow, ThisItem.'Case Status' = 'Case Status (Cases)'.Active, Text(ThisItem.'Case Status'))
+                  Width: =124
+                  X: =If(IsPhone, 20, Parent.TemplateWidth - 140)
+                  Y: =If(IsPhone, 64, 8)
+            - lblRowPriority:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =If(IsPhone, Align.Left, Align.Center)
+                  Color: =clrMuted
+                  Font: =Font.'Segoe UI'
+                  Height: =24
+                  OnSelect: =
+                  Size: =10
+                  Text: =Text(ThisItem.Priority) & " priority"
+                  Width: =124
+                  X: =If(IsPhone, 152, Parent.TemplateWidth - 140)
+                  Y: =If(IsPhone, 64, 36)
+            - rectRowLine:
+                Control: Rectangle@2.3.0
+                Properties:
+                  Fill: =clrLine
+                  Height: =1
+                  OnSelect: =
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - 2
+            - btnRow:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =clrBrand
+                  BorderThickness: =0
+                  Color: =RGBA(0, 0, 0, 0)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  FocusedBorderThickness: =3
+                  Font: =Font.'Segoe UI'
+                  Height: =Parent.TemplateHeight - 2
+                  HoverColor: =RGBA(0, 0, 0, 0)
+                  HoverFill: =RGBA(31, 58, 95, 0.08)
+                  OnSelect: |-
+                    =Set(varCase, ThisItem);
+                    Navigate(scrCase, ScreenTransition.None)
+                  PressedColor: =RGBA(0, 0, 0, 0)
+                  PressedFill: =RGBA(31, 58, 95, 0.16)
+                  RadiusBottomLeft: =6
+                  RadiusBottomRight: =6
+                  RadiusTopLeft: =6
+                  RadiusTopRight: =6
+                  Size: =12
+                  Text: ="Open case " & ThisItem.'Case Number' & ", " & ThisItem.Title
+                  Width: =Parent.TemplateWidth
+      - lblEmpty:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            OnSelect: =
+            Text: ="No open cases match these filters."
+            Visible: =IsEmpty(galCases.AllItems)
+            Width: =Parent.Width - 40
+            X: =20
+            Y: =galCases.Y + 24

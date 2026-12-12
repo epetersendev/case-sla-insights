@@ -13,8 +13,9 @@ same 1,500 cases).
 | `powerbi/` | The Power BI project (`.pbip`: report and semantic model) and `measures.dax` with every table, column, and measure |
 | `solution/src/` | Dataverse solution (tables, columns, forms, views, app), unpacked so each component is reviewable XML |
 | `.github/workflows/` | ALM: export from Dev into a pull request, then build and deploy to Test as a managed solution |
+| `canvas-app/` | Case Triage canvas app source (Power Apps YAML), for support agents on tablet and phone |
 | `site/` | Power Pages customer portal source (Liquid web templates) |
-| `docs/` | [ALM.md](docs/ALM.md) (the Dev → GitHub → Test setup), [POWER-PAGES.md](docs/POWER-PAGES.md) (customer portal with account-scoped security), and report screenshots |
+| `docs/` | [ALM.md](docs/ALM.md) (the Dev → GitHub → Test setup), [POWER-PAGES.md](docs/POWER-PAGES.md) (customer portal with account-scoped security), [CANVAS-APP.md](docs/CANVAS-APP.md) (agent triage app), and screenshots |
 
 ![Overview page](docs/screenshots/overview.png)
 
