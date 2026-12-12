@@ -28,7 +28,11 @@ lives in the **Case SLA Insights** solution. Source control is the system of rec
   columns, forms, or views changed.
 - The build stamps the version as `1.0.<run number>.0`, so each deployment is an upgrade.
 - Deploying to Test waits for approval on the GitHub `test` environment.
-- No credentials or environment URLs are in the repo. They're GitHub secrets and variables.
+- No credentials are in the repo. The pipeline reads them, and the environment URLs it connects
+  to, from GitHub secrets and variables.
+- The exported source does contain two addresses: the Dev environment URL, inside the packed
+  canvas app (`.msapp`), and the portal's web address, in `Assets/powerpagesites.xml`. Neither
+  gives access without signing in. Check each export for anything else before merging it.
 
 ## One-time setup
 

@@ -1,0 +1,19 @@
+<powerpagecomponent powerpagecomponentid="4b21b805-9feb-49a8-914a-31fecc8e3d04">
+  <content>{
+  "filecontent": null,
+  "display_name": "Mobile Header",
+  "type": 756150001,
+  "value": "&lt;a href=\"~/\"&gt;{% if snippets['Logo URL'] %}{% if snippets['Logo URL'] %}{% if snippets['Logo URL'] %}{% if snippets['Logo URL'] %}{% if snippets['Logo URL'] %}&lt;img src=\"{{ snippets['Logo URL'] }}\" alt=\"{{ snippets['Logo alt text'] }}\" style=\"width: auto; height: 32px; margin: 0 10px;\"&gt;{% endif %}{% endif %}{% endif %}{% endif %}{% endif %}\n  {% if snippets['Site name'] %}{% if snippets['Site name'] %}{% if snippets['Site name'] %}{% if snippets['Site name'] %}{% if snippets['Site name'] %}&lt;h1 class=\"siteTitle custom-sitetitle\"&gt;{{ snippets['Site name'] }}&lt;/h1&gt;{% endif %}{% endif %}{% endif %}{% endif %}{% endif %}\n&lt;/a&gt;"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Mobile Header</name>
+  <powerpagecomponenttype>7</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>d5c06738-c567-4b26-9e70-c4c3c2ef23c3</powerpagesiteid>
+  </powerpagesiteid>
+  <powerpagesitelanguageid>
+    <powerpagesitelanguageid>038faef3-1056-41d0-a049-5defb0cf4c88</powerpagesitelanguageid>
+  </powerpagesitelanguageid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

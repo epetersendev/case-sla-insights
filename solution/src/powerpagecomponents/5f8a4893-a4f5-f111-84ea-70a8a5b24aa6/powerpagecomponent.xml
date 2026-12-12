@@ -1,0 +1,13 @@
+<powerpagecomponent powerpagecomponentid="5f8a4893-a4f5-f111-84ea-70a8a5b24aa6">
+  <content>{
+  "source": "{% comment %}My Cases list. The fetchxml tag applies table permissions (Cases - own company, Account scope), so there is no account filter here. With ?id=&lt;case guid&gt; it shows one case; a case from another company returns no row.{% endcomment %}\n{% assign case_id = request.params['id'] %}\n{% if user %}\n{% fetchxml my_cases %}\n&lt;fetch mapping=\"logical\" count=\"50\"&gt;&lt;entity name=\"ep_case\"&gt;&lt;attribute name=\"ep_caseid\" /&gt;&lt;attribute name=\"ep_name\" /&gt;&lt;attribute name=\"ep_title\" /&gt;&lt;attribute name=\"ep_category\" /&gt;&lt;attribute name=\"ep_priority\" /&gt;&lt;attribute name=\"ep_casestatus\" /&gt;&lt;attribute name=\"ep_openedon\" /&gt;&lt;attribute name=\"ep_resolveby\" /&gt;{% if case_id %}&lt;filter&gt;&lt;condition attribute=\"ep_caseid\" operator=\"eq\" value=\"{{ case_id | escape }}\" /&gt;&lt;/filter&gt;{% endif %}&lt;order attribute=\"ep_openedon\" descending=\"true\" /&gt;&lt;/entity&gt;&lt;/fetch&gt;\n{% endfetchxml %}\n{% assign rows = my_cases.results.entities %}\n{% if case_id %}&lt;p&gt;&lt;a href=\"./\"&gt;Back to all cases&lt;/a&gt;&lt;/p&gt;{% endif %}\n{% if rows.size == 0 %}\n&lt;div class=\"alert alert-info\" role=\"status\"&gt;{% if case_id %}Case not found.{% else %}No cases for your company.{% endif %}&lt;/div&gt;\n{% else %}\n&lt;table class=\"table table-striped\"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Case&lt;/th&gt;&lt;th&gt;Title&lt;/th&gt;&lt;th&gt;Category&lt;/th&gt;&lt;th&gt;Priority&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Opened&lt;/th&gt;&lt;th&gt;Resolve by&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;\n{% for c in rows %}&lt;tr&gt;&lt;td&gt;&lt;a href=\"?id={{ c.ep_caseid }}\"&gt;{{ c.ep_name | escape }}&lt;/a&gt;&lt;/td&gt;&lt;td&gt;{{ c.ep_title | escape }}&lt;/td&gt;&lt;td&gt;{{ c.ep_category.label }}&lt;/td&gt;&lt;td&gt;{{ c.ep_priority.label }}&lt;/td&gt;&lt;td&gt;{{ c.ep_casestatus.label }}&lt;/td&gt;&lt;td&gt;{{ c.ep_openedon | date: 'MMM d, yyyy' }}&lt;/td&gt;&lt;td&gt;{{ c.ep_resolveby | date: 'MMM d, yyyy' }}&lt;/td&gt;&lt;/tr&gt;{% endfor %}\n&lt;/tbody&gt;&lt;/table&gt;\n{% unless case_id %}&lt;p class=\"text-muted\"&gt;Showing the {{ rows.size }} most recent cases.&lt;/p&gt;{% endunless %}\n{% endif %}\n{% endif %}"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>My Cases List</name>
+  <powerpagecomponenttype>8</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>d5c06738-c567-4b26-9e70-c4c3c2ef23c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

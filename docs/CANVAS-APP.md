@@ -17,8 +17,8 @@ cases on a tablet or phone.
 | `scrNew` | Creates a case. The priority sets both SLA deadlines |
 
 The source is in [`canvas-app/`](../canvas-app) as Power Apps YAML, downloaded from the
-published app. It is there to read and review. The binary app file isn't included, because it
-can hold connection details; the full app is a component of the Case SLA Insights solution.
+published app. It is there to read and review. The app that gets deployed is the packed `.msapp`
+in `solution/src/CanvasApps`, exported with the Case SLA Insights solution.
 
 ## How it's built
 
@@ -63,5 +63,4 @@ replaced an earlier first-response time, which would have skewed the SLA report.
 - Offline use isn't set up.
 - Dates are stored as entered (time zone independent), which matches the sample data. A team
   across time zones would need user-local dates.
-- The app has been run in Dev only. It isn't in `solution/src` yet; the next **Export from Dev**
-  run adds it (see [ALM.md](ALM.md)).
+- The app has been run in Dev only. It hasn't been deployed to Test yet (see [ALM.md](ALM.md)).

@@ -2,16 +2,24 @@
 <EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <EntityRelationship Name="business_unit_ep_agent" />
   <EntityRelationship Name="business_unit_ep_case" />
+  <EntityRelationship Name="business_unit_ep_portalupload" />
   <EntityRelationship Name="ep_case_account_account" />
   <EntityRelationship Name="ep_case_agent_ep_agent" />
+  <EntityRelationship Name="ep_portalupload_Contact_contact" />
+  <EntityRelationship Name="FileAttachment_ep_PortalUpload_ep_File" />
   <EntityRelationship Name="lk_ep_agent_createdby" />
   <EntityRelationship Name="lk_ep_agent_modifiedby" />
   <EntityRelationship Name="lk_ep_case_createdby" />
   <EntityRelationship Name="lk_ep_case_modifiedby" />
+  <EntityRelationship Name="lk_ep_portalupload_createdby" />
+  <EntityRelationship Name="lk_ep_portalupload_modifiedby" />
   <EntityRelationship Name="owner_ep_agent" />
   <EntityRelationship Name="owner_ep_case" />
+  <EntityRelationship Name="owner_ep_portalupload" />
   <EntityRelationship Name="team_ep_agent" />
   <EntityRelationship Name="team_ep_case" />
+  <EntityRelationship Name="team_ep_portalupload" />
   <EntityRelationship Name="user_ep_agent" />
   <EntityRelationship Name="user_ep_case" />
+  <EntityRelationship Name="user_ep_portalupload" />
 </EntityRelationships>
