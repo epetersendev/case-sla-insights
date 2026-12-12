@@ -1,0 +1,351 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrNew:
+    Properties:
+      OnVisible: |-
+        =Reset(txtNewTitle);
+        Reset(drpNewAccount);
+        Reset(drpNewPriority);
+        Reset(drpNewCategory);
+        Reset(drpNewQueue);
+        Reset(drpNewOrigin);
+        Reset(drpNewAgent)
+    Children:
+      - hdrNew:
+          Control: CanvasComponent
+          ComponentName: cmpHeader
+          Properties:
+            BackEnabled: =true
+            Height: =64
+            OnBack: =Navigate(scrQueue, ScreenTransition.None)
+            ShowBack: =true
+            Title: ="New case"
+            Width: =Parent.Width
+      - lblNewTitle:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =24
+            OnSelect: =
+            Size: =11
+            Text: ="Title *"
+            Width: =If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 40) )
+            X: =20
+            Y: =80
+      - txtNewTitle:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            AccessibleLabel: ="Title, required"
+            BorderColor: =clrMuted
+            Default: =""
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HintText: ="Short summary of the request"
+            MaxLength: =100
+            Size: =12
+            Width: =lblNewTitle.Width
+            X: =20
+            Y: =106
+      - lblNewAccount:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =24
+            OnSelect: =
+            Size: =11
+            Text: ="Customer *"
+            Width: =If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2)
+            X: =If(IsPhone, 20, 20)
+            Y: =If(IsPhone, 168, 168)
+      - drpNewAccount:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            AccessibleLabel: ="Customer, required"
+            AllowEmptySelection: =true
+            BorderColor: =clrMuted
+            BorderThickness: =1
+            ChevronBackground: =clrBrand
+            ChevronFill: =Color.White
+            ChevronHoverBackground: =clrBrand
+            ChevronHoverFill: =Color.White
+            Color: =clrText
+            Default: =""
+            Fill: =Color.White
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =clrText
+            HoverFill: =clrSurface
+            Items: =Sort(Accounts, 'Account Name')
+            Items.Value: =name
+            SelectionColor: =Color.White
+            SelectionFill: =clrBrand
+            Size: =12
+            Width: =If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2)
+            X: =If(IsPhone, 20, 20)
+            Y: =lblNewAccount.Y + 26
+      - lblNewPriority:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =24
+            OnSelect: =
+            Size: =11
+            Text: ="Priority *"
+            Width: =If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2)
+            X: =If(IsPhone, 20, 40 + If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2))
+            Y: =If(IsPhone, 244, 168)
+      - drpNewPriority:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            AccessibleLabel: ="Priority, required"
+            AllowEmptySelection: =true
+            BorderColor: =clrMuted
+            BorderThickness: =1
+            ChevronBackground: =clrBrand
+            ChevronFill: =Color.White
+            ChevronHoverBackground: =clrBrand
+            ChevronHoverFill: =Color.White
+            Color: =clrText
+            Default: =""
+            Fill: =Color.White
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =clrText
+            HoverFill: =clrSurface
+            Items: =Choices('Priority (Cases)')
+            Items.Value: =Value
+            SelectionColor: =Color.White
+            SelectionFill: =clrBrand
+            Size: =12
+            Width: =If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2)
+            X: =If(IsPhone, 20, 40 + If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2))
+            Y: =lblNewPriority.Y + 26
+      - lblNewCategory:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =24
+            OnSelect: =
+            Size: =11
+            Text: ="Category *"
+            Width: =If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2)
+            X: =If(IsPhone, 20, 20)
+            Y: =If(IsPhone, 320, 252)
+      - drpNewCategory:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            AccessibleLabel: ="Category, required"
+            AllowEmptySelection: =true
+            BorderColor: =clrMuted
+            BorderThickness: =1
+            ChevronBackground: =clrBrand
+            ChevronFill: =Color.White
+            ChevronHoverBackground: =clrBrand
+            ChevronHoverFill: =Color.White
+            Color: =clrText
+            Default: =""
+            Fill: =Color.White
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =clrText
+            HoverFill: =clrSurface
+            Items: =Choices('Category (Cases)')
+            Items.Value: =Value
+            SelectionColor: =Color.White
+            SelectionFill: =clrBrand
+            Size: =12
+            Width: =If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2)
+            X: =If(IsPhone, 20, 20)
+            Y: =lblNewCategory.Y + 26
+      - lblNewQueue:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =24
+            OnSelect: =
+            Size: =11
+            Text: ="Queue *"
+            Width: =If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2)
+            X: =If(IsPhone, 20, 40 + If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2))
+            Y: =If(IsPhone, 396, 252)
+      - drpNewQueue:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            AccessibleLabel: ="Queue, required"
+            AllowEmptySelection: =true
+            BorderColor: =clrMuted
+            BorderThickness: =1
+            ChevronBackground: =clrBrand
+            ChevronFill: =Color.White
+            ChevronHoverBackground: =clrBrand
+            ChevronHoverFill: =Color.White
+            Color: =clrText
+            Default: =""
+            Fill: =Color.White
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =clrText
+            HoverFill: =clrSurface
+            Items: =Choices('Queue (Cases)')
+            Items.Value: =Value
+            SelectionColor: =Color.White
+            SelectionFill: =clrBrand
+            Size: =12
+            Width: =If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2)
+            X: =If(IsPhone, 20, 40 + If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2))
+            Y: =lblNewQueue.Y + 26
+      - lblNewOrigin:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =24
+            OnSelect: =
+            Size: =11
+            Text: ="Origin *"
+            Width: =If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2)
+            X: =If(IsPhone, 20, 20)
+            Y: =If(IsPhone, 472, 336)
+      - drpNewOrigin:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            AccessibleLabel: ="Origin, required"
+            AllowEmptySelection: =true
+            BorderColor: =clrMuted
+            BorderThickness: =1
+            ChevronBackground: =clrBrand
+            ChevronFill: =Color.White
+            ChevronHoverBackground: =clrBrand
+            ChevronHoverFill: =Color.White
+            Color: =clrText
+            Default: =""
+            Fill: =Color.White
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =clrText
+            HoverFill: =clrSurface
+            Items: =Choices('Origin (Cases)')
+            Items.Value: =Value
+            SelectionColor: =Color.White
+            SelectionFill: =clrBrand
+            Size: =12
+            Width: =If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2)
+            X: =If(IsPhone, 20, 20)
+            Y: =lblNewOrigin.Y + 26
+      - lblNewAgent:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =24
+            OnSelect: =
+            Size: =11
+            Text: ="Agent (optional)"
+            Width: =If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2)
+            X: =If(IsPhone, 20, 40 + If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2))
+            Y: =If(IsPhone, 548, 336)
+      - drpNewAgent:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            AccessibleLabel: ="Agent (optional)"
+            AllowEmptySelection: =true
+            BorderColor: =clrMuted
+            BorderThickness: =1
+            ChevronBackground: =clrBrand
+            ChevronFill: =Color.White
+            ChevronHoverBackground: =clrBrand
+            ChevronHoverFill: =Color.White
+            Color: =clrText
+            Default: =""
+            Fill: =Color.White
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =clrText
+            HoverFill: =clrSurface
+            Items: =Sort(Agents, 'Agent Name')
+            Items.Value: =ep_name
+            SelectionColor: =Color.White
+            SelectionFill: =clrBrand
+            Size: =12
+            Width: =If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2)
+            X: =If(IsPhone, 20, 40 + If(IsPhone, Parent.Width - 40, (Min(Parent.Width, 900) - 60) / 2))
+            Y: =lblNewAgent.Y + 26
+      - btnSave:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =clrBrand
+            BorderThickness: =1
+            Color: =Color.White
+            DisplayMode: =If(!IsBlank(Trim(txtNewTitle.Text)) && !IsBlank(drpNewAccount.Selected.Account) && !IsBlank(drpNewPriority.Selected.Value) && !IsBlank(drpNewCategory.Selected.Value) && !IsBlank(drpNewQueue.Selected.Value) && !IsBlank(drpNewOrigin.Selected.Value), DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =clrBrand
+            FocusedBorderThickness: =3
+            Font: =Font.'Segoe UI'
+            Height: =44
+            HoverColor: =Color.White
+            HoverFill: =ColorFade(clrBrand, 15%)
+            OnSelect: |-
+              =With(
+                  {
+                      opened: Now(),
+                      sla: LookUp(SlaTargets, Level = Text(drpNewPriority.Selected.Value))
+                  },
+                  IfError(
+                      Set(
+                          varCase,
+                          Patch(
+                              Cases,
+                              Defaults(Cases),
+                              {
+                                  'Case Number': "APP-" & Text(opened, "yymmddhhmmss"),
+                                  Title: Trim(txtNewTitle.Text),
+                                  Account: drpNewAccount.Selected,
+                                  Agent: drpNewAgent.Selected,
+                                  Priority: drpNewPriority.Selected.Value,
+                                  Category: drpNewCategory.Selected.Value,
+                                  Queue: drpNewQueue.Selected.Value,
+                                  Origin: drpNewOrigin.Selected.Value,
+                                  'Case Status': 'Case Status (Cases)'.Active,
+                                  'Opened On': opened,
+                                  'First Response By': DateAdd(opened, sla.ResponseHours, TimeUnit.Hours),
+                                  'Resolve By': DateAdd(opened, sla.ResolveHours, TimeUnit.Hours)
+                              }
+                          )
+                      ),
+                      Notify("Not saved: " & FirstError.Message, NotificationType.Error),
+                      Notify("Case created.", NotificationType.Success);
+                      Navigate(scrCase, ScreenTransition.None)
+                  )
+              )
+            RadiusBottomLeft: =6
+            RadiusBottomRight: =6
+            RadiusTopLeft: =6
+            RadiusTopRight: =6
+            Size: =12
+            Text: ="Create case"
+            Width: =If(IsPhone, Parent.Width - 40, 200)
+            X: =20
+            Y: =If(IsPhone, 636, 432)
+      - lblRequired:
+          Control: Label@2.5.1
+          Properties:
+            Color: =clrMuted
+            Font: =Font.'Segoe UI'
+            Height: =28
+            OnSelect: =
+            Size: =11
+            Text: ="* Required. SLA deadlines are set from the priority."
+            Width: =Parent.Width - 40
+            X: =20
+            Y: =If(IsPhone, 686, 482)
